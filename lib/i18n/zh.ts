@@ -2,14 +2,14 @@ import type { Dictionary } from "./en";
 
 export const zh: Dictionary = {
   meta: {
-    title: "ANWA TRANS — 雅加达租车",
+    title: "ANWA TRANS — 雅加达专属租车",
     description:
-      "在雅加达租用干净新款的车辆，每日 Rp 275.000 起，自驾或配专业司机。10 公里内免费送车，15 分钟内确认预订。",
+      "为商务出行、机场接送及重要场合提供大雅加达地区专属租车服务。欢迎向 ANWA TRANS 提交预订申请。",
   },
   nav: {
     home: "首页",
     package: "套餐",
-    listCar: "车型列表",
+    listCar: "车队",
     contact: "联系我们",
     about: "关于我们",
     bookNow: "立即预订",
@@ -23,7 +23,7 @@ export const zh: Dictionary = {
   footer: {
     brandLine: "Alur Nyaman, Wujud Amanah",
     description:
-      "Nyaman Armadanya, Jelas Aturannya。ANWA TRANS 在雅加达提供透明价格、保养完善的车队和清晰明确的租赁条款。",
+      "在雅加达提供商务出行、机场接送及私人活动的专属租车服务。",
     explore: "浏览",
     packages: "套餐",
     contact: "联系方式",
@@ -34,93 +34,7 @@ export const zh: Dictionary = {
     hours: "营业时间 08.00 – 21.00 WIB · 道路救援 24/7",
     rights: "版权所有。",
     photoCredit:
-      "车辆照片由 Wikimedia Commons 贡献者提供（CC BY-SA）。车队与价格为示例数据。",
-  },
-  home: {
-    hero: {
-      label: "雅加达租车 · 自 2018 年",
-      titleLine1: "订哪辆，开哪辆。",
-      titleLine2: "报多少，付多少。",
-      description:
-        "在 120 辆干净的新款车中任选：自驾每日 Rp 275.000 起，或由专业司机代驾。预订 15 分钟内确认，10 公里内免费送车，报价多少就付多少。",
-      primaryCta: "浏览车队",
-      secondaryCta: "比较套餐",
-      note: "每日 Rp 275.000 起 · 10 公里内免费送车",
-      imageCaption: "2023 款 三菱 Xpander Ultimate",
-    },
-    stats: [
-      { value: "120+", label: "车队规模" },
-      { value: "24/7", label: "道路救援" },
-      { value: "15 分钟", label: "平均确认时间" },
-      { value: "4.8/5", label: "客户评分" },
-    ],
-    fleet: {
-      label: "车队",
-      title: "雅加达最常预订的车型",
-      viewAll: "查看全部 10 款车",
-    },
-    packages: {
-      label: "套餐",
-      title: "三种租车方式，同一种实在价格。",
-      description:
-        "每个套餐均包含保险与 24/7 道路救援。按您的行程选择合适的服务等级，交车时不额外加价。",
-      seeDetails: "查看 {name} 详情",
-    },
-    steps: {
-      label: "租车流程",
-      title: "四步上路",
-      items: [
-        {
-          title: "选择车型与套餐",
-          description: "浏览车队，比较每日卢比价格，然后选择 Regular、Premium 或 VIP。",
-        },
-        {
-          title: "发送预订",
-          description:
-            "告诉我们日期、上车地点及额外需求，15 分钟内确认车辆情况。",
-        },
-        {
-          title: "验证并付款",
-          description:
-            "出示驾照与证件，支持转账、刷卡或交车时现金支付。",
-        },
-        {
-          title: "出发上路",
-          description: "我们把车——或您的司机——送到门口，车辆已检查并加满油。",
-        },
-      ],
-    },
-    reviews: {
-      label: "客户评价",
-      title: "听听客户怎么说",
-      rating: "1,240 次租车，平均评分 4.8",
-      items: [
-        {
-          quote:
-            "为全家去 Puncak 旅行租了一辆 Avanza。车辆非常干净，价格与报价完全一致，交车只用了五分钟。",
-          name: "Rizky Pratama",
-          role: "家庭出游，Depok",
-        },
-        {
-          quote:
-            "我们每周都用 Premium 套餐接待客户。司机准时且熟悉城市，为团队省了不少事。",
-          name: "Anindya Sari",
-          role: "运营，南雅加达",
-        },
-        {
-          quote:
-            "妹妹婚礼用的 Alphard 保养得无可挑剔，协调员处理了每一次时间变更，我们完全不用操心。",
-          name: "Budi Hartono",
-          role: "婚礼，万隆",
-        },
-      ],
-    },
-    cta: {
-      title: "这周需要用车吗？",
-      description:
-      "发送预订请求，15 分钟内确认——或直接在 WhatsApp 上咨询客服。",
-      bookNow: "立即预订",
-    },
+      "车队照片由 Wikimedia Commons 贡献者提供（CC BY-SA）。",
   },
   common: {
     all: "全部",
@@ -144,15 +58,15 @@ export const zh: Dictionary = {
   },
   cars: {
     label: "车型列表",
-    title: "全部车队车辆",
+    title: "ANWA TRANS 车队",
     description:
-      "所有价格按 24 小时租期计算，包含基本保险、交车时满油以及 24/7 道路救援。按类别筛选，找到最合适的车。",
+      "按品牌、车型或车辆类别查找。选择车辆后即可提交预订申请。",
   },
   packages: {
     label: "套餐",
-    title: "选择的不只是车，更是服务等级。",
+    title: "选择适合您行程的服务",
     description:
-      "Regular 让您自己驾驶，Premium 配备司机，VIP 为您打理全程。以下为每日价格，包含所列全部服务——交车时绝无加价。",
+      "Regular 提供自驾租车，Premium 配备司机，VIP 提供行政车型及专人协调服务。",
     mostBooked: "最受欢迎",
     seePackage: "查看 {name}",
     compareLabel: "逐项对比",
@@ -210,9 +124,9 @@ export const zh: Dictionary = {
   },
   packageContent: {
     regular: {
-      tagline: "自驾出行，价格直观",
+      tagline: "自驾租车",
       description:
-        "适合想自己开车的日常租车。干净的城市车与 MPV，日租价格透明，绝无隐藏费用。",
+        "选择城市用车或多功能车，按自己的安排出行。",
       includes: [
         "24 小时租期",
         "市区不限里程",
@@ -222,9 +136,9 @@ export const zh: Dictionary = {
         "24/7 道路救援",
       ],
       extras: [
-        "儿童座椅 — Rp 75.000 / 次",
-        "额外司机 — Rp 50.000 / 天",
-        "出城许可 — Rp 150.000",
+        "儿童座椅",
+        "额外司机",
+        "出城许可",
       ],
       suitableFor: "日常用车、周末出游、小型家庭出行",
     },
@@ -242,9 +156,9 @@ export const zh: Dictionary = {
         "24/7 行程支持热线",
       ],
       extras: [
-        "司机加班 — Rp 75.000 / 小时",
-        "出城行程 — Rp 400.000 起",
-        "机场举牌接机 — Rp 150.000",
+        "司机加班",
+        "出城行程",
+        "机场举牌接机",
       ],
       suitableFor: "商务出行、客户拜访、家庭出游、机场接送",
     },
@@ -264,7 +178,7 @@ export const zh: Dictionary = {
       ],
       extras: [
         "跨城套餐 — 按路线报价",
-        "活动 / 婚礼装饰 — Rp 500.000 起",
+        "活动 / 婚礼装饰",
         "额外安保 — 可应要求安排",
       ],
       suitableFor: "高管出行、婚礼、VIP 客人、多日商务行程",
@@ -283,9 +197,9 @@ export const zh: Dictionary = {
     extrasLabel: "可选加购",
     addToTrip: "添加到行程",
     longStay: {
-      title: "长租优惠",
+      title: "长期租车",
       description:
-        "租期 7 天及以上，日租价格立减 10%。整月租用可省 20%。优惠将自动计入您的报价。",
+        "欢迎与我们沟通，安排适合您行程的周租或月租。",
     },
     availableLabel: "可选车型",
     carsInTitle: "{name} 套餐车型",
@@ -302,14 +216,14 @@ export const zh: Dictionary = {
             "有效的 KTP 或护照、驾照（SIM A），以及用于押金冻结的信用卡或押金。外国游客可使用国际驾照（IDP）。",
         },
         {
-          question: "日租价格包含燃油吗？",
+          question: "套餐包含燃油吗？",
           answer:
             "Regular 租车交车时满油，还车时也请加满。Premium 与 VIP 套餐已包含市区行程燃油。",
         },
         {
           question: "可以把车开出市区吗？",
           answer:
-            "可以。Regular 需办理出城许可（Rp 150.000）。Premium 与 VIP 的出城行程按路线报价——请告知目的地。",
+            "可以。请告知目的地、出行日期及所选套餐，团队将与您确认具体安排。",
         },
         {
           question: "车辆途中故障怎么办？",
@@ -325,39 +239,26 @@ export const zh: Dictionary = {
   },
   about: {
     label: "关于我们",
-    title: "一家依然会接电话的租车公司。",
+    title: "为您的行程安排用车",
     description:
-      "ANWA TRANS 致力于让雅加达租车更简单。我们的原则很直接：诚实保养车队、清楚透明地标示价格，并对每一笔预订做好说明。",
+      "ANWA TRANS 在大雅加达地区提供租车及接送服务。我们的团队可协助您选车及安排接送。",
     talkToUs: "与我们聊聊",
-    imageCaption: "每 5,000 公里在自有车间保养",
+    imageCaption: "Toyota Kijang Innova",
     story: {
-      label: "我们的故事",
-      title: "由回头客成就",
+      label: "服务场景",
+      title: "从接车地点到目的地",
       paragraphs: [
-        "最初几年，我们一直在弄清租车行业真正的问题：还车时满是污渍、押金被扣数周、报价在柜台莫名增加。于是我们先从流程改起——交车拍照、押金当日退还、一份书面报价绝无附加费用。",
-        "口碑逐渐传开。今天有一半的订单来自曾经租过的老客户，还有几家 2019 年起合作至今的企业客户。我们计划稳步增长，并自行保养每一辆车，把这个记录保持下去。",
-        "无论您是开 Avanza 去海边，还是乘 Alphard 出席婚礼，得到的车况一样、价格一样透明、联系电话也始终一样。",
+        "如需机场接送，请提供航站楼、到达时间及乘客人数，方便团队为您安排合适的车辆。",
+        "如用于商务行程或私人活动，请告知上车地点、目的地及希望抵达的时间。",
       ],
     },
     values: {
-      label: "我们的准则",
-      title: "三条绝不妥协的原则",
+      label: "我们的服务",
+      title: "我们可以如何协助您",
       items: [
-        {
-          title: "车辆由我们自行保养",
-          description:
-            "每辆车每 5,000 公里在自有车间保养，并在每次交车前检查。不合格的车绝不驶出车库。",
-        },
-        {
-          title: "价格绝无意外",
-          description:
-            "报价即实付金额。保险、清洗、送车已包含在内——不会事后加收。",
-        },
-        {
-          title: "随时有人接听",
-          description:
-            "真人客服、真实营业时间。热线 24/7 接听，道路救援 45 分钟内抵达雅加达大部分地区。",
-        },
+        { title: "车型选择", description: "根据乘客人数及行李数量选择城市用车、MPV、SUV 或行政车型。" },
+        { title: "行程安排", description: "请提供出行时间、上车地点及路线，以便我们协助安排行程。" },
+        { title: "直接联系", description: "通过 WhatsApp 或电话与团队沟通您的出行需求。" },
       ],
     },
     cta: {
@@ -368,12 +269,12 @@ export const zh: Dictionary = {
   },
   contact: {
     label: "联系我们",
-    title: "告诉我们您要去哪里。",
+    title: "规划您的行程",
     description:
-      "发送预订请求，我们会在营业时间 15 分钟内确认车辆情况。关于价格、证件或路线的疑问也欢迎咨询。",
+      "请提供出行日期与路线。团队将与您联系，确认车辆及租赁安排。",
     form: {
-      title: "预订请求",
-      description: "填写必填项有助于我们更快确认车辆。",
+      title: "提交预订申请",
+      description: "填写行程详情及可联系到您的 WhatsApp 号码。",
       fields: {
         name: "姓名",
         phone: "电话 / WhatsApp",
@@ -395,33 +296,15 @@ export const zh: Dictionary = {
         location: "例如：苏加诺-哈达机场 T3 航站楼",
         notes: "车型偏好、还车地点、其他需求…",
       },
-      packages: {
-        regular: "Regular — 自驾",
-        premium: "Premium — 含司机",
-        vip: "VIP — 旗舰车型与礼宾服务",
-      },
       driverOptions: {
         withDriver: "配司机",
         noDriver: "不配司机",
       },
-      estimate: {
-        title: "预估价格",
-        day: "天",
-        days: "天",
-        breakdown: "价格明细",
-        holiday: "节假日",
-        weekdayRates: "每日价格",
-        holidaysLabel: "节假日价格",
-        weekdays: ["周一", "周二", "周三", "周四", "周五", "周六", "周日"],
-        note: "价格随星期几和公共假日变化。最终价格由我们的团队确认——套餐选择、司机选项和长租优惠可能会影响总价。",
-      },
-      submit: "发送预订请求",
-      note: "提交请求无需付款。确认后我们为您保留车辆 2 小时。",
+      submit: "发送申请",
+      note: "我们将与您联系，确认车辆及行程细节。",
       success: {
         title: "预订请求已收到",
-        description:
-          "我们会在营业时间 15 分钟内确认车辆情况。紧急需求请致电 (021) 7208 8456。",
-        again: "再发一条请求",
+        description: "联系团队时，请准备好您的申请编号。",
       },
     },
     otherWays: "其他联系方式",

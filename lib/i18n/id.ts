@@ -2,14 +2,14 @@ import type { Dictionary } from "./en";
 
 export const id: Dictionary = {
   meta: {
-    title: "ANWA TRANS — Rental Mobil Jakarta",
+    title: "ANWA TRANS — Rental Mobil Eksklusif Jakarta",
     description:
-      "Sewa mobil bersih dan terawat di Jakarta mulai Rp 275.000/hari, lepas kunci atau dengan sopir profesional. Gratis antar hingga 10 km dan pemesanan dikonfirmasi dalam 15 menit.",
+      "Sewa mobil eksklusif di Jakarta dan Jabodetabek untuk perjalanan bisnis, antar-jemput bandara, dan acara istimewa. Ajukan reservasi ke tim ANWA TRANS.",
   },
   nav: {
     home: "Beranda",
     package: "Paket",
-    listCar: "Daftar Mobil",
+    listCar: "Armada",
     about: "Tentang Kami",
     contact: "Hubungi Kami",
     bookNow: "Pesan Sekarang",
@@ -23,7 +23,7 @@ export const id: Dictionary = {
   footer: {
     brandLine: "Alur Nyaman, Wujud Amanah",
     description:
-      "Nyaman Armadanya, Jelas Aturannya. ANWA TRANS melayani rental mobil di Jakarta dengan tarif transparan, armada terawat, dan proses yang jelas.",
+      "Rental mobil eksklusif di Jakarta untuk agenda bisnis, antar-jemput bandara, dan acara pribadi.",
     explore: "Jelajahi",
     packages: "Paket",
     contact: "Kontak",
@@ -34,95 +34,7 @@ export const id: Dictionary = {
     hours: "Kantor 08.00 – 21.00 WIB · Bantuan darurat 24/7",
     rights: "Hak cipta dilindungi.",
     photoCredit:
-      "Foto mobil dari kontributor Wikimedia Commons (CC BY-SA). Armada dan tarif adalah data contoh.",
-  },
-  home: {
-    hero: {
-      label: "Rental mobil Jakarta sejak 2018",
-      titleLine1: "Mobil sesuai pesanan,",
-      titleLine2: "harga sesuai penawaran.",
-      description:
-        "Pilih dari 120 unit mobil bersih dan terawat: lepas kunci mulai Rp 275.000/hari, atau duduk santai dengan sopir profesional. Pemesanan Anda dikonfirmasi dalam 15 menit, antar gratis hingga 10 km, dan harga di penawaran adalah harga yang Anda bayar.",
-      primaryCta: "Lihat armada",
-      secondaryCta: "Bandingkan paket",
-      note: "Mulai Rp 275.000 / hari · Gratis antar dalam 10 km",
-      imageCaption: "2023 Mitsubishi Xpander Ultimate",
-    },
-    stats: [
-      { value: "120+", label: "Unit armada" },
-      { value: "24/7", label: "Bantuan darurat" },
-      { value: "15 menit", label: "Rata-rata konfirmasi" },
-      { value: "4,8/5", label: "Penilaian pelanggan" },
-    ],
-    fleet: {
-      label: "Armada",
-      title: "Mobil paling favorit di Jakarta",
-      viewAll: "Lihat semua 10 mobil",
-    },
-    packages: {
-      label: "Paket",
-      title: "Tiga cara sewa. Satu harga jujur.",
-      description:
-        "Setiap paket sudah termasuk asuransi dan bantuan darurat 24/7. Pilih tingkat layanan yang pas untuk perjalanan Anda — tanpa biaya tambahan di akhir.",
-      seeDetails: "Lihat detail {name}",
-    },
-    steps: {
-      label: "Cara sewa",
-      title: "Empat langkah, langsung jalan",
-      items: [
-        {
-          title: "Pilih mobil & paket",
-          description:
-            "Jelajahi armada, bandingkan tarif harian dalam Rupiah, lalu pilih Regular, Premium, atau VIP.",
-        },
-        {
-          title: "Kirim pemesanan",
-          description:
-            "Sampaikan tanggal, titik jemput, dan kebutuhan tambahan. Kami konfirmasi ketersediaan dalam 15 menit.",
-        },
-        {
-          title: "Verifikasi & bayar",
-          description:
-            "Siapkan SIM dan KTP, lalu bayar via transfer, kartu, atau tunai saat serah terima.",
-        },
-        {
-          title: "Langsung berangkat",
-          description:
-            "Kami antar mobilnya — atau sopirnya — ke lokasi Anda, sudah diperiksa dan berbahan bakar penuh.",
-        },
-      ],
-    },
-    reviews: {
-      label: "Ulasan",
-      title: "Kata pelanggan kami",
-      rating: "Rata-rata 4,8 dari 1.240 penyewaan",
-      items: [
-        {
-          quote:
-            "Sewa Avanza untuk liburan keluarga ke Puncak. Mobilnya bersih, tarifnya persis seperti penawaran, dan serah terimanya hanya lima menit.",
-          name: "Rizky Pratama",
-          role: "Liburan keluarga, Depok",
-        },
-        {
-          quote:
-            "Kami pakai paket Premium setiap minggu untuk kunjungan klien. Sopirnya tepat waktu dan hafal kota — beban tim kami jauh berkurang.",
-          name: "Anindya Sari",
-          role: "Operasional, Jakarta Utara",
-        },
-        {
-          quote:
-            "Alphard untuk pernikahan adik saya sangat terawat, dan koordinatornya menangani setiap perubahan jadwal tanpa kami repot.",
-          name: "Budi Hartono",
-          role: "Pernikahan, Bandung",
-        },
-      ],
-    },
-    cta: {
-      title: "Butuh mobil minggu ini?",
-      description:
-        "Kirim permintaan pemesanan dan konfirmasi dikirim dalam 15 menit — atau chat kami di WhatsApp, langsung dibalas.",
-      bookNow: "Pesan sekarang",
-    },
+      "Foto katalog dari kontributor Wikimedia Commons (CC BY-SA).",
   },
   common: {
     all: "Semua",
@@ -146,15 +58,15 @@ export const id: Dictionary = {
   },
   cars: {
     label: "Daftar mobil",
-    title: "Seluruh armada kami",
+    title: "Armada ANWA TRANS",
     description:
-      "Semua tarif berlaku per sewa 24 jam dan sudah termasuk asuransi dasar, tangki penuh saat serah terima, dan bantuan darurat 24/7. Saring berdasarkan kategori untuk menemukan yang pas.",
+      "Cari kendaraan berdasarkan merek, model, atau kategori. Pilih mobil untuk mengajukan reservasi.",
   },
   packages: {
     label: "Paket",
-    title: "Pilih tingkat layanannya, bukan hanya mobilnya.",
+    title: "Pilih layanan untuk perjalanan Anda",
     description:
-      "Regular memberi Anda kuncinya, Premium menyediakan sopir, VIP mengurus seluruh perjalanan Anda. Tarif di bawah adalah per hari dan mencakup semua yang tertera — tidak ada tambahan saat serah terima.",
+      "Regular untuk lepas kunci, Premium untuk perjalanan dengan sopir, dan VIP untuk kendaraan eksekutif dengan pendampingan perjalanan.",
     mostBooked: "Paling banyak dipesan",
     seePackage: "Lihat {name}",
     compareLabel: "Berdampingan",
@@ -222,9 +134,9 @@ export const id: Dictionary = {
   },
   packageContent: {
     regular: {
-      tagline: "Lepas kunci, tarif lugas",
+      tagline: "Lepas kunci",
       description:
-        "Sewa harian untuk Anda yang ingin memegang kendali sendiri. Mobil city dan MPV terbaru yang bersih, dengan tarif harian transparan tanpa biaya tersembunyi.",
+        "Sewa mobil kota atau MPV untuk perjalanan dengan jadwal Anda sendiri.",
       includes: [
         "Periode sewa 24 jam",
         "Tanpa batas kilometer dalam kota",
@@ -234,9 +146,9 @@ export const id: Dictionary = {
         "Bantuan darurat 24/7",
       ],
       extras: [
-        "Kursi anak — Rp 75.000 / sewa",
-        "Pengemudi tambahan — Rp 50.000 / hari",
-        "Izin luar kota — Rp 150.000",
+        "Kursi anak",
+        "Pengemudi tambahan",
+        "Izin luar kota",
       ],
       suitableFor: "Kebutuhan harian, liburan akhir pekan, keluarga kecil",
     },
@@ -254,9 +166,9 @@ export const id: Dictionary = {
         "Layanan bantuan perjalanan 24/7",
       ],
       extras: [
-        "Lembur sopir — Rp 75.000 / jam",
-        "Perjalanan luar kota — mulai Rp 400.000",
-        "Sambutan bandara — Rp 150.000",
+        "Lembur sopir",
+        "Perjalanan luar kota",
+        "Sambutan bandara",
       ],
       suitableFor:
         "Perjalanan bisnis, kunjungan klien, keluarga, antar jemput bandara",
@@ -277,7 +189,7 @@ export const id: Dictionary = {
       ],
       extras: [
         "Paket antar kota — sesuai rute",
-        "Dekorasi acara / pernikahan — mulai Rp 500.000",
+        "Dekorasi acara / pernikahan",
         "Pengamanan tambahan — atas permintaan",
       ],
       suitableFor:
@@ -297,9 +209,9 @@ export const id: Dictionary = {
     extrasLabel: "Tambahan opsional",
     addToTrip: "Tambahkan ke perjalanan",
     longStay: {
-      title: "Diskon sewa panjang",
+      title: "Sewa jangka panjang",
       description:
-        "Sewa 7 hari atau lebih dan tarif harian turun 10%. Sewa satu bulan penuh dan hemat 20%. Diskon otomatis diterapkan pada penawaran Anda.",
+        "Hubungi tim kami untuk mendiskusikan sewa mingguan atau bulanan sesuai kebutuhan Anda.",
     },
     availableLabel: "Mobil tersedia",
     carsInTitle: "Mobil di paket {name}",
@@ -316,14 +228,14 @@ export const id: Dictionary = {
             "KTP atau paspor yang masih berlaku, SIM A, serta kartu kredit atau deposit untuk jaminan. Wisatawan asing dapat menggunakan International Driving Permit.",
         },
         {
-          question: "Apakah bahan bakar termasuk tarif harian?",
+          question: "Apakah bahan bakar termasuk dalam paket?",
           answer:
             "Sewa Regular diserahkan dengan tangki penuh dan dikembalikan dengan tangki penuh. Paket Premium dan VIP sudah termasuk bahan bakar untuk perjalanan kota.",
         },
         {
           question: "Bisakah mobil dibawa ke luar kota?",
           answer:
-            "Bisa. Sewa Regular memerlukan izin luar kota (Rp 150.000). Perjalanan Premium dan VIP di luar Jabodetabek dihitung per rute — cukup beritahu tujuannya.",
+            "Bisa. Beri tahu kota tujuan, tanggal, dan paket yang Anda inginkan agar kami bisa mengonfirmasi ketentuan perjalanan.",
         },
         {
           question: "Bagaimana jika mobil mogok?",
@@ -339,39 +251,26 @@ export const id: Dictionary = {
   },
   about: {
     label: "Tentang kami",
-    title: "Perusahaan rental yang masih mengangkat telepon.",
+    title: "Rental mobil untuk setiap agenda Anda",
     description:
-      "ANWA TRANS hadir untuk memudahkan rental mobil di Jakarta. Proses kami berangkat dari prinsip yang sederhana: rawat armada dengan jujur, tampilkan harga yang mudah dibaca, dan layani setiap pemesanan dengan jelas.",
+      "ANWA TRANS menyediakan armada dan layanan perjalanan di Jakarta dan sekitarnya. Tim kami membantu Anda memilih kendaraan dan menyiapkan detail penjemputan.",
     talkToUs: "Hubungi kami",
-    imageCaption: "Diservis setiap 5.000 km di bengkel sendiri",
+    imageCaption: "Toyota Kijang Innova",
     story: {
-      label: "Cerita kami",
-      title: "Dibangun dari pelanggan yang kembali",
+      label: "Perjalanan yang kami layani",
+      title: "Dari penjemputan hingga tujuan",
       paragraphs: [
-        "Tiga tahun pertama kami habiskan untuk mempelajari apa yang benar-benar salah dalam rental mobil: mobil kotor saat dikembalikan, deposit ditahan berminggu-minggu, penawaran yang membengkak di loket. Jadi kami perbaiki prosesnya lebih dulu — foto saat serah terima, deposit kembali di hari yang sama, dan satu penawaran tertulis tanpa biaya tambahan.",
-        "Kabar menyebar. Separuh pemesanan kami hari ini datang dari pelanggan yang pernah menyewa sebelumnya, dan beberapa klien korporat sudah bersama kami sejak 2019. Kami berencana mempertahankannya dengan tumbuh perlahan dan merawat setiap unit sendiri.",
-        "Baik Anda membawa Avanza ke pantai atau Alphard ke pernikahan, kondisi mobilnya sama, tarifnya sama jelasnya, dan nomor yang dihubungi tetap sama.",
+        "Untuk penjemputan bandara, beri tahu terminal, jadwal tiba, dan jumlah penumpang agar tim kami dapat membantu menyiapkan kendaraan yang sesuai.",
+        "Untuk keperluan bisnis atau acara pribadi, sampaikan titik jemput, tujuan, dan waktu kedatangan yang Anda inginkan.",
       ],
     },
     values: {
-      label: "Cara kami bekerja",
-      title: "Tiga aturan yang tidak kami tawar",
+      label: "Layanan kami",
+      title: "Yang bisa kami bantu",
       items: [
-        {
-          title: "Kami merawat mobil sendiri",
-          description:
-            "Setiap unit diservis di bengkel kami setiap 5.000 km dan diperiksa sebelum setiap serah terima. Jika belum layak jalan, mobil tidak keluar garasi.",
-        },
-        {
-          title: "Tarif tanpa kejutan",
-          description:
-            "Penawaran yang Anda terima adalah jumlah yang Anda bayar. Asuransi, cuci, dan antar sudah ada di dalamnya — bukan ditambahkan belakangan.",
-        },
-        {
-          title: "Orang yang mengangkat",
-          description:
-            "Staf sungguhan, jam layanan sungguhan. Hotline kami aktif 24/7, dan bantuan darurat tiba di sebagian besar lokasi Jakarta dalam 45 menit.",
-        },
+        { title: "Pilihan armada", description: "Pilih mobil kota, MPV, SUV, atau kendaraan eksekutif sesuai jumlah penumpang dan kebutuhan bagasi." },
+        { title: "Rencana perjalanan", description: "Sampaikan jadwal, lokasi jemput, dan rute agar tim kami dapat membantu menyiapkan perjalanan Anda." },
+        { title: "Dukungan langsung", description: "Hubungi tim kami melalui WhatsApp atau telepon untuk mendiskusikan kebutuhan perjalanan Anda." },
       ],
     },
     cta: {
@@ -382,13 +281,13 @@ export const id: Dictionary = {
   },
   contact: {
     label: "Hubungi kami",
-    title: "Ceritakan ke mana Anda akan pergi.",
+    title: "Rencanakan perjalanan Anda",
     description:
-      "Kirim permintaan pemesanan dan kami konfirmasi ketersediaan dalam 15 menit pada jam kerja. Pertanyaan soal tarif, dokumen, atau rute juga kami layani.",
+      "Sampaikan tanggal dan rute perjalanan Anda. Tim kami akan menghubungi Anda untuk mengonfirmasi ketersediaan dan detail sewa.",
     form: {
-      title: "Permintaan pemesanan",
+      title: "Ajukan reservasi",
       description:
-        "Kolom yang wajib diisi membantu kami mengecek ketersediaan lebih cepat.",
+        "Lengkapi detail perjalanan dan nomor WhatsApp yang bisa kami hubungi.",
       fields: {
         name: "Nama lengkap",
         phone: "Telepon / WhatsApp",
@@ -410,33 +309,15 @@ export const id: Dictionary = {
         location: "mis. Terminal 3 Soekarno-Hatta",
         notes: "Preferensi mobil, titik antar, permintaan tambahan…",
       },
-      packages: {
-        regular: "Regular — lepas kunci",
-        premium: "Premium — dengan sopir",
-        vip: "VIP — unggulan & concierge",
-      },
       driverOptions: {
         withDriver: "Dengan Sopir",
         noDriver: "Tanpa Sopir",
       },
-      estimate: {
-        title: "Estimasi harga",
-        day: "hari",
-        days: "hari",
-        breakdown: "Rincian tarif",
-        holiday: "Hari libur",
-        weekdayRates: "Tarif harian",
-        holidaysLabel: "Tarif hari libur",
-        weekdays: ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"],
-        note: "Tarif berbeda setiap hari dan lebih tinggi pada hari libur. Harga final dikonfirmasi oleh tim kami — pilihan paket, opsi sopir, dan diskon sewa panjang dapat mengubah total.",
-      },
-      submit: "Kirim permintaan",
-      note: "Tidak perlu pembayaran untuk mengirim permintaan. Kami tahan mobil selama 2 jam setelah konfirmasi.",
+      submit: "Kirim Permintaan",
+      note: "Tim kami akan menghubungi Anda untuk mengonfirmasi ketersediaan dan membahas detail perjalanan.",
       success: {
         title: "Permintaan diterima",
-        description:
-          "Tim kami akan mengonfirmasi ketersediaan dalam 15 menit pada jam kerja. Untuk permintaan mendesak, telepon (021) 7208 8456.",
-        again: "Kirim permintaan lain",
+        description: "Simpan nomor permintaan Anda untuk ditunjukkan saat menghubungi tim kami.",
       },
     },
     otherWays: "Cara lain menghubungi kami",

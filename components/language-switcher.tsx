@@ -32,15 +32,21 @@ export function LanguageSwitcher({ locale }: { locale: Locale }) {
     persistLocaleCookie(next);
     const segments = pathname.split("/");
     segments[1] = next;
-    router.push(segments.join("/") || `/${next}`);
+    router.push(`${segments.join("/") || `/${next}`}${window.location.search}${window.location.hash}`);
   }
 
   return (
-    <div ref={wrapRef} className="relative">
+    <div ref={wrapRef} className="relative" onKeyDown={(event) => {
+      if (event.key === "Escape" && open) {
+        event.stopPropagation();
+        setOpen(false);
+        wrapRef.current?.querySelector("button")?.focus();
+      }
+    }}>
       <button
         type="button"
         aria-expanded={open}
-        aria-haspopup="listbox"
+        aria-controls="site-language-options"
         onClick={() => setOpen((v) => !v)}
         className="flex h-9 items-center gap-1.5 border border-line px-3 text-sm transition-colors hover:border-accent"
       >
@@ -56,7 +62,7 @@ export function LanguageSwitcher({ locale }: { locale: Locale }) {
       <AnimatePresence>
         {open && (
           <motion.ul
-            role="listbox"
+            id="site-language-options"
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
@@ -67,8 +73,8 @@ export function LanguageSwitcher({ locale }: { locale: Locale }) {
               <li key={l}>
                 <button
                   type="button"
-                  role="option"
-                  aria-selected={l === locale}
+                  aria-current={l === locale ? "true" : undefined}
+                  lang={l}
                   onClick={() => switchTo(l)}
                   className={`flex w-full items-center justify-between px-3 py-2 text-sm transition-colors hover:bg-paper ${
                     l === locale ? "text-accent-strong" : "text-muted"

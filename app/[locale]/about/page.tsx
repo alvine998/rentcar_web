@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, HandCoins, Wrench } from "lucide-react";
+import { ArrowRight, BadgeCheck, CalendarCheck, Wrench } from "lucide-react";
 import { HeroFade, Reveal } from "@/components/motion";
 import { JsonLd } from "@/components/json-ld";
 import { getDictionary, hasLocale } from "@/lib/i18n";
 import { businessJsonLd, pageMetadata } from "@/lib/seo";
 
-const VALUE_ICONS = [Wrench, HandCoins, BadgeCheck];
+const VALUE_ICONS = [Wrench, CalendarCheck, BadgeCheck];
 
 export async function generateMetadata(
   props: PageProps<"/[locale]/about">,
@@ -74,22 +74,6 @@ export default async function AboutPage(props: PageProps<"/[locale]/about">) {
             </figure>
           </HeroFade>
         </div>
-      </section>
-
-      {/* Stats */}
-      <section className="border-b border-line bg-surface">
-        <dl className="container-site grid grid-cols-2 divide-line lg:grid-cols-4 lg:divide-x">
-          {dict.home.stats.map((s, i) => (
-            <Reveal key={s.label} delay={i * 0.06}>
-              <div className="py-10 lg:px-8 lg:first:pl-0">
-                <dt className="label text-muted">{s.label}</dt>
-                <dd className="mt-2 text-3xl font-bold">
-                  {s.value}
-                </dd>
-              </div>
-            </Reveal>
-          ))}
-        </dl>
       </section>
 
       {/* Story */}

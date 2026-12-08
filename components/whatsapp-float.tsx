@@ -4,10 +4,11 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 
-const WHATSAPP_HREF =
-  "https://wa.me/6281288456620?text=Hi%2C%20I%27d%20like%20to%20ask%20about%20renting%20a%20car";
+import { getSiteCopy, WHATSAPP_URL } from "@/lib/site";
+import type { Locale } from "@/lib/i18n/config";
 
-export function WhatsAppFloat() {
+export function WhatsAppFloat({ locale }: { locale: Locale }) {
+  const t = getSiteCopy(locale);
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
@@ -31,7 +32,7 @@ export function WhatsAppFloat() {
             exit={{ opacity: 0, scale: 0.8 }}
             transition={{ duration: 0.2 }}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            aria-label="Scroll to top"
+            aria-label={t.top}
             className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-paper text-ink shadow-lg transition-colors hover:border-accent hover:text-accent-strong"
           >
             <ArrowUp className="h-5 w-5" aria-hidden />
@@ -40,16 +41,16 @@ export function WhatsAppFloat() {
       </AnimatePresence>
 
       <motion.a
-        href={WHATSAPP_HREF}
+        href={WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
+        aria-label={t.chat}
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.3, delay: 0.2 }}
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.95 }}
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] shadow-[0_10px_30px_-8px_rgba(37,211,102,0.6)]"
+        className="flex h-12 w-12 items-center justify-center rounded-full bg-[#087a54] shadow-lg sm:h-14 sm:w-14"
       >
         <svg
           viewBox="0 0 24 24"

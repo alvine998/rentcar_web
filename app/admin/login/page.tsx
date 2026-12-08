@@ -4,10 +4,6 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { CarFront, Eye, EyeOff, Lock } from "lucide-react";
-import { setAdminSession } from "@/lib/admin-auth";
-
-const DEMO_EMAIL = "admin@nusarentcar.id";
-const DEMO_PASSWORD = "admin123";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -17,20 +13,24 @@ export default function AdminLoginPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  function onSubmit(e: React.FormEvent) {
+  async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
     setLoading(true);
-    setTimeout(() => {
-      if (email.trim().toLowerCase() === DEMO_EMAIL && password === DEMO_PASSWORD) {
-        setAdminSession();
-        router.push("/admin/dashboard");
-        router.refresh();
-      } else {
-        setError("Invalid email or password.");
-        setLoading(false);
-      }
-    }, 350);
+    try {
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+      const data = (await res.json()) as { error?: string };
+      if (!res.ok) throw new Error(data.error ?? "Invalid email or password.");
+      router.push("/admin/dashboard");
+      router.refresh();
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "Invalid email or password.");
+      setLoading(false);
+    }
   }
 
   return (
@@ -119,10 +119,6 @@ export default function AdminLoginPage() {
             {loading ? "Signing in…" : "Sign in"}
           </motion.button>
 
-          <p className="mt-6 rounded-md border border-dashed border-line px-3 py-2.5 text-xs leading-relaxed text-muted">
-            <span className="font-medium text-ink">Demo access</span> — email:{" "}
-            {DEMO_EMAIL}, password: {DEMO_PASSWORD}
-          </p>
         </form>
 
         <p className="mt-6 text-center text-xs text-muted">

@@ -17,6 +17,7 @@ export type Booking = {
   pickup: string;
   ret: string;
   location: string;
+  notes?: string;
   status: BookingStatus;
   total: number;
 };

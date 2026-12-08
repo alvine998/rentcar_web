@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { Suspense } from "react";
 import { ArrowRight, Check, Minus } from "lucide-react";
 import { Reveal } from "@/components/motion";
 import { JsonLd } from "@/components/json-ld";
-import { PACKAGES, formatRupiah, type PackageTier } from "@/lib/data";
-import { getDictionary, hasLocale, interpolate } from "@/lib/i18n";
+import type { PackageTier } from "@/lib/data";
+import { getDictionary, hasLocale, interpolate, localizePackageIncludes, type Locale } from "@/lib/i18n";
+import { getSiteCopy, reservationHref } from "@/lib/site";
+import { readStore } from "@/lib/store";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(
@@ -30,31 +33,8 @@ export default async function PackagePage(
   if (!hasLocale(locale)) notFound();
   const dict = getDictionary(locale);
   const t = dict.packages;
-
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "ItemList",
-          name: t.compareTitle,
-          itemListElement: PACKAGES.map((p, i) => ({
-            "@type": "ListItem",
-            position: i + 1,
-            item: {
-              "@type": "Service",
-              name: `${p.name} ${t.label}`,
-              description: dict.packageContent[p.slug as PackageTier].description,
-              offers: {
-                "@type": "Offer",
-                price: p.priceFrom,
-                priceCurrency: "IDR",
-              },
-            },
-          })),
-        }}
-      />
-
       <section className="hero-bg border-b border-line">
         <div className="container-site py-16 lg:py-20">
           <Reveal>
@@ -69,11 +49,43 @@ export default async function PackagePage(
         </div>
       </section>
 
+      <Suspense fallback={<p className="container-site py-10" role="status">{getSiteCopy(locale).loading}</p>}>
+        <PackageCatalog locale={locale} />
+      </Suspense>
+    </>
+  );
+}
+
+async function PackageCatalog({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
+  const t = dict.packages;
+  const { packages: PACKAGES } = await readStore();
+  return (
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: t.compareTitle,
+          itemListElement: PACKAGES.map((p, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            item: {
+              "@type": "Service",
+              name: `${p.name} ${t.label}`,
+              description: (dict.packageContent[p.slug as PackageTier] ?? dict.packageContent.regular).description,
+            },
+          })),
+        }}
+      />
+
       {/* Cards */}
       <section className="border-b border-line bg-surface">
         <div className="container-site grid gap-6 py-16 lg:grid-cols-3 lg:py-20">
           {PACKAGES.map((p, i) => {
-            const content = dict.packageContent[p.slug as PackageTier];
+            const content =
+              dict.packageContent[p.slug as PackageTier] ??
+              dict.packageContent.regular;
             return (
               <Reveal key={p.slug} delay={i * 0.08}>
                 <article
@@ -87,25 +99,13 @@ export default async function PackagePage(
                     <h2 className="text-2xl font-bold tracking-tight">
                       {p.name}
                     </h2>
-                    {p.slug === "premium" && (
-                      <span className="label rounded-md bg-accent px-2.5 py-1 text-white">
-                        {t.mostBooked}
-                      </span>
-                    )}
                   </div>
                   <p className="label mt-2 text-muted">{content.tagline}</p>
-                  <p className="mt-6 text-3xl font-bold">
-                    {formatRupiah(p.priceFrom)}
-                    <span className="text-sm font-normal text-muted">
-                      {" "}
-                      {dict.common.perDay}
-                    </span>
-                  </p>
                   <p className="mt-4 text-sm leading-relaxed text-muted">
                     {content.description}
                   </p>
                   <ul className="mt-6 space-y-2.5">
-                    {content.includes.map((item) => (
+                    {localizePackageIncludes(p.slug, p.includes, dict).map((item) => (
                       <li key={item} className="flex gap-2.5 text-sm">
                         <Check
                           className="mt-0.5 h-4 w-4 shrink-0 text-accent"
@@ -166,16 +166,16 @@ export default async function PackagePage(
                       className={i % 2 === 1 ? "bg-paper" : ""}
                     >
                       <td className="p-4 text-muted">{row.feature}</td>
-                      {(["regular", "premium", "vip"] as const).map((tier) => {
-                        const value = row[tier];
+                      {PACKAGES.map((pkg) => {
+                        const value = row[pkg.slug as PackageTier];
                         return (
-                          <td key={tier} className="p-4">
+                          <td key={pkg.slug} className="p-4">
                             {value === true ? (
                               <Check
                                 className="h-4 w-4 text-accent"
                                 aria-label="✓"
                               />
-                            ) : value === false ? (
+                            ) : value === false || value === undefined ? (
                               <Minus
                                 className="h-4 w-4 text-muted/50"
                                 aria-label="—"
@@ -196,7 +196,7 @@ export default async function PackagePage(
           <Reveal delay={0.15}>
             <div className="mt-10 flex flex-wrap items-center gap-3">
               <Link
-                href={`/${locale}/contact`}
+                href={reservationHref(locale)}
                 className="inline-flex h-12 items-center gap-2 rounded-md bg-accent px-6 text-sm font-medium text-white transition-colors hover:bg-accent-strong"
               >
                 {t.bookPackage}

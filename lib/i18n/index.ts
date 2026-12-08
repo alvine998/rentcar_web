@@ -20,3 +20,11 @@ export function interpolate(
 
 export type { Dictionary };
 export * from "./config";
+
+export function localizePackageIncludes(slug: string, includes: string[], dictionary: Dictionary) {
+  const tier = slug as keyof Dictionary["packageContent"];
+  const original = en.packageContent[tier]?.includes;
+  const translated = dictionary.packageContent[tier]?.includes;
+  if (!original || !translated) return includes;
+  return includes.map((item) => translated[original.indexOf(item)] ?? item);
+}

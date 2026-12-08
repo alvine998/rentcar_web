@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { CarFront, Clock, Mail, MapPin, Phone } from "lucide-react";
-import { formatRupiah } from "@/lib/data";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { getSiteCopy } from "@/lib/site";
+import { SiteBrand } from "@/components/site-brand";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/en";
 
@@ -8,28 +9,19 @@ export function SiteFooter({
   locale,
   footer,
   nav,
-  perDay,
   packageItems,
 }: {
   locale: Locale;
   footer: Dictionary["footer"];
   nav: Dictionary["nav"];
-  perDay: string;
-  packageItems: { slug: string; name: string; priceFrom: number }[];
+  packageItems: { slug: string; name: string }[];
 }) {
   return (
-    <footer className="band-dark text-ink">
+    <footer className="public-footer">
       <div className="container-site py-16">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-md bg-accent text-white">
-                <CarFront className="h-5 w-5" aria-hidden />
-              </span>
-              <span className="text-sm font-semibold tracking-[0.14em]">
-                ANWA TRANS
-              </span>
-            </div>
+            <SiteBrand locale={locale} tagline={getSiteCopy(locale).brandLine} />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
               {footer.description}
             </p>
@@ -66,7 +58,7 @@ export function SiteFooter({
                     href={`/${locale}/package/${p.slug}`}
                     className="text-sm text-muted transition-colors hover:text-accent-strong"
                   >
-                    {p.name} — {nav.from} {formatRupiah(p.priceFrom)}{perDay}
+                    {p.name}
                   </Link>
                 </li>
               ))}

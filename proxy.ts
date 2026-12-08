@@ -1,8 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, hasLocale, locales } from "@/lib/i18n/config";
 
-const ADMIN_SESSION_COOKIE = "admin_session";
-const PACKAGE_SLUGS = ["regular", "premium", "vip"];
+import { ADMIN_SESSION_COOKIE, isAdminSession } from "@/lib/admin-auth";
 
 function getLocale(request: NextRequest): string {
   const cookie = request.cookies.get("NEXT_LOCALE")?.value;
@@ -21,9 +20,17 @@ function getLocale(request: NextRequest): string {
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  if (pathname.startsWith("/api/")) {
+    const publicRead = (pathname === "/api/cars" || pathname === "/api/packages")
+      && (request.method === "GET" || request.method === "HEAD");
+    const publicRequest = pathname === "/api/bookings" && request.method === "POST";
+    if (publicRead || publicRequest || isAdminSession(request.cookies.get(ADMIN_SESSION_COOKIE)?.value)) return;
+    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  }
+
   // Admin console — no locale prefix, gated by session cookie
   if (pathname === "/admin" || pathname.startsWith("/admin/")) {
-    const loggedIn = request.cookies.get(ADMIN_SESSION_COOKIE)?.value === "1";
+    const loggedIn = isAdminSession(request.cookies.get(ADMIN_SESSION_COOKIE)?.value);
 
     if (pathname === "/admin/login") {
       if (loggedIn) {
@@ -49,14 +56,6 @@ export function proxy(request: NextRequest) {
     return;
   }
 
-  // Unknown package slugs redirect to the package index (avoids soft-404s)
-  const pkgMatch = pathname.match(/^\/(?:id|en|zh)\/package\/([^/]+)\/?$/);
-  if (pkgMatch && !PACKAGE_SLUGS.includes(pkgMatch[1])) {
-    const url = request.nextUrl.clone();
-    url.pathname = pathname.replace(/\/package\/[^/]+\/?$/, "/package");
-    return NextResponse.redirect(url);
-  }
-
   // Public site — redirect to the preferred locale
   const pathnameHasLocale = locales.some(
     (locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`),
@@ -70,5 +69,11 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next|api|.*\\..*).*)"],
+  matcher: [
+    "/((?!_next|api|.*\\..*).*)",
+    "/api/cars/:path*",
+    "/api/packages/:path*",
+    "/api/bookings/:path*",
+    "/api/admin/upload",
+  ],
 };

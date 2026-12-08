@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, CirclePlus, Sparkle } from "lucide-react";
+import { CarCard } from "@/components/car-card";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { HeroFade, Reveal } from "@/components/motion";
 import { JsonLd } from "@/components/json-ld";
-import {
-  PACKAGES,
-  formatRupiah,
-  getCarsByPackage,
-  getPackage,
-  type PackageTier,
-} from "@/lib/data";
-import { getDictionary, hasLocale, interpolate, locales } from "@/lib/i18n";
+import type { PackageTier } from "@/lib/data";
+import { getDictionary, hasLocale, interpolate, locales, localizePackageIncludes, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
+import { getSiteCopy, reservationHref } from "@/lib/site";
+import { toPublicCar } from "@/lib/public-catalog";
+import { readStore } from "@/lib/store";
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const { packages: PACKAGES } = await readStore({ requestTime: false });
   return locales.flatMap((locale) =>
     PACKAGES.map((p) => ({ locale, slug: p.slug })),
   );
@@ -27,16 +27,19 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { locale, slug } = await props.params;
   if (!hasLocale(locale)) notFound();
-  const pkg = getPackage(slug);
+  const { packages, cars: allCars } = await readStore();
+  const pkg = packages.find((item) => item.slug === slug);
   const dict = getDictionary(locale);
   if (!pkg) return { title: dict.packageDetail.breadcrumbPackage };
-  const content = dict.packageContent[pkg.slug as PackageTier];
+  const content =
+    dict.packageContent[pkg.slug as PackageTier] ??
+    dict.packageContent.regular;
   return pageMetadata({
     locale,
     path: `/package/${pkg.slug}`,
     title: `${pkg.name} ${dict.packageDetail.packageWord}`,
     description: content.description,
-    image: getCarsByPackage(pkg.slug as PackageTier)[0].image,
+    image: allCars.find((car) => car.packages.includes(pkg.slug as PackageTier))?.image ?? "/cars/alphard.jpg",
   });
 }
 
@@ -45,13 +48,27 @@ export default async function PackageDetailPage(
 ) {
   const { locale, slug } = await props.params;
   if (!hasLocale(locale)) notFound();
-  const pkg = getPackage(slug);
+  return (
+    <Suspense fallback={<p className="container-site py-10" role="status">{getSiteCopy(locale).loading}</p>}>
+      <PackageDetails locale={locale} slug={slug} />
+    </Suspense>
+  );
+}
+
+async function PackageDetails({ locale, slug }: { locale: Locale; slug: string }) {
+  const { packages, cars: allCars } = await readStore();
+  const pkg = packages.find((item) => item.slug === slug);
   if (!pkg) notFound();
 
   const dict = getDictionary(locale);
-  const content = dict.packageContent[pkg.slug as PackageTier];
+  const content =
+    dict.packageContent[pkg.slug as PackageTier] ??
+    dict.packageContent.regular;
   const t = dict.packageDetail;
-  const cars = getCarsByPackage(pkg.slug as PackageTier);
+  const cars = allCars.filter((car) =>
+    car.packages.includes(pkg.slug as PackageTier),
+  );
+  const pictured = cars[0];
 
   return (
     <>
@@ -87,17 +104,9 @@ export default async function PackageDetailPage(
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
                 {content.description}
               </p>
-              <p className="mt-8 flex items-baseline gap-2">
-                <span className="text-4xl font-bold">
-                  {formatRupiah(pkg.priceFrom)}
-                </span>
-                <span className="text-muted">
-                  {dict.common.perDay}, {dict.common.from}
-                </span>
-              </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
-                  href={`/${locale}/contact`}
+                  href={reservationHref(locale, { package: pkg.slug })}
                   className="inline-flex h-12 items-center gap-2 rounded-md bg-accent px-6 text-sm font-medium text-white transition-colors hover:bg-accent-strong"
                 >
                   {interpolate(t.book, { name: pkg.name })}
@@ -117,12 +126,12 @@ export default async function PackageDetailPage(
             </HeroFade>
           </div>
 
-          <HeroFade delay={0.15}>
+          {pictured && <HeroFade delay={0.15}>
             <figure>
               <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line shadow-sm">
                 <Image
-                  src={cars[0].image}
-                  alt={`${cars[0].brand} ${cars[0].name}`}
+                  src={pictured.image}
+                  alt={`${pictured.brand} ${pictured.name}`}
                   fill
                   priority
                   sizes="(min-width: 1024px) 36rem, 92vw"
@@ -130,12 +139,12 @@ export default async function PackageDetailPage(
                 />
               </div>
               <figcaption className="mt-3 font-mono text-xs uppercase tracking-[0.14em] text-muted">
-                {t.pictured} {cars[0].year} {cars[0].brand} {cars[0].name}
+                {t.pictured} {pictured.year} {pictured.brand} {pictured.name}
                 {" · "}
                 {interpolate(t.carsCount, { n: cars.length })}
               </figcaption>
             </figure>
-          </HeroFade>
+          </HeroFade>}
         </div>
       </section>
 
@@ -148,7 +157,7 @@ export default async function PackageDetailPage(
               {interpolate(t.everythingIn, { name: pkg.name })}
             </h2>
             <ul className="mt-8 space-y-4">
-              {content.includes.map((item) => (
+              {localizePackageIncludes(pkg.slug, pkg.includes, dict).map((item) => (
                 <li
                   key={item}
                   className="flex gap-3 border-b border-line pb-4 last:border-0"
@@ -196,8 +205,7 @@ export default async function PackageDetailPage(
         </div>
       </section>
 
-      {/* Cars */}
-      <section className="border-b border-line bg-surface">
+      {cars.length > 0 && <section className="border-b border-line bg-surface">
         <div className="container-site py-16 lg:py-20">
           <Reveal className="flex flex-wrap items-end justify-between gap-6">
             <div>
@@ -215,39 +223,13 @@ export default async function PackageDetailPage(
             </Link>
           </Reveal>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {cars.map((car, i) => (
-              <Reveal key={car.slug} delay={i * 0.07}>
-                <article className="overflow-hidden rounded-xl border border-line bg-paper">
-                  <div className="relative aspect-[3/2] overflow-hidden">
-                    <Image
-                      src={car.image}
-                      alt={`${car.brand} ${car.name}`}
-                      fill
-                      sizes="(min-width: 1024px) 22rem, 45vw"
-                      className="object-cover transition-transform duration-500 ease-out hover:scale-105"
-                    />
-                  </div>
-                  <div className="p-5">
-                    <p className="label text-muted">{car.brand}</p>
-                    <h3 className="mt-1 text-lg font-semibold tracking-tight">
-                      {car.name}{" "}
-                      <span className="font-normal text-muted">{car.year}</span>
-                    </h3>
-                    <p className="mt-3 text-lg font-bold">
-                      {formatRupiah(car.pricePerDay)}
-                      <span className="text-xs font-normal text-muted">
-                        {" "}
-                        {dict.common.perDay}
-                      </span>
-                    </p>
-                  </div>
-                </article>
-              </Reveal>
+          <div className="fleet-grid">
+            {cars.map((car) => (
+              <CarCard key={car.slug} car={toPublicCar(car)} locale={locale} common={dict.common} packageSlug={pkg.slug} />
             ))}
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* FAQ */}
       <section className="border-b border-line">
@@ -283,7 +265,7 @@ export default async function PackageDetailPage(
             {interpolate(t.cta.title, { name: pkg.name })}
           </h2>
           <Link
-            href={`/${locale}/contact`}
+            href={reservationHref(locale, { package: pkg.slug })}
             className="inline-flex h-12 items-center gap-2 rounded-md bg-accent px-6 text-sm font-medium text-white transition-colors hover:bg-accent-strong"
           >
             {t.cta.button}

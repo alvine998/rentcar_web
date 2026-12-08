@@ -21,6 +21,11 @@ export function PackagesManager({ initial }: { initial: PackageState[] }) {
     setItems((prev) =>
       prev.map((p) => (p.slug === slug ? { ...p, priceFrom: price } : p)),
     );
+    void fetch(`/api/packages/${encodeURIComponent(slug)}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ priceFrom: price }),
+    });
   }
 
   function setName(slug: string, name: string) {
@@ -29,26 +34,43 @@ export function PackagesManager({ initial }: { initial: PackageState[] }) {
     setItems((prev) =>
       prev.map((p) => (p.slug === slug ? { ...p, name: text } : p)),
     );
+    void fetch(`/api/packages/${encodeURIComponent(slug)}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: text }),
+    });
   }
 
   function removeInclude(slug: string, index: number) {
+    const pkg = items.find((p) => p.slug === slug);
+    if (!pkg) return;
+    const includes = pkg.includes.filter((_, i) => i !== index);
     setItems((prev) =>
-      prev.map((p) =>
-        p.slug === slug
-          ? { ...p, includes: p.includes.filter((_, i) => i !== index) }
-          : p,
-      ),
+      prev.map((p) => (p.slug === slug ? { ...p, includes } : p)),
     );
+    void fetch(`/api/packages/${encodeURIComponent(slug)}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ includes }),
+    });
   }
 
   function addInclude(slug: string, value: string) {
     const text = value.trim();
     if (!text) return;
+    const pkg = items.find((p) => p.slug === slug);
+    if (!pkg) return;
+    const includes = [...pkg.includes, text];
     setItems((prev) =>
       prev.map((p) =>
-        p.slug === slug ? { ...p, includes: [...p.includes, text] } : p,
+        p.slug === slug ? { ...p, includes } : p,
       ),
     );
+    void fetch(`/api/packages/${encodeURIComponent(slug)}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ includes }),
+    });
   }
 
   function removePackage(slug: string) {
@@ -61,9 +83,10 @@ export function PackagesManager({ initial }: { initial: PackageState[] }) {
       return;
     }
     setItems((prev) => prev.filter((p) => p.slug !== slug));
+    void fetch(`/api/packages/${encodeURIComponent(slug)}`, { method: "DELETE" });
   }
 
-  function createPackage(e: React.FormEvent<HTMLFormElement>) {
+  async function createPackage(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const name = String(fd.get("name") ?? "").trim();
@@ -83,15 +106,22 @@ export function PackagesManager({ initial }: { initial: PackageState[] }) {
       .map((s) => s.trim())
       .filter(Boolean);
 
-    setItems((prev) => [
-      ...prev,
-      {
-        slug,
-        name,
-        priceFrom: Number(fd.get("price")) || 500000,
-        includes,
-      },
-    ]);
+    const pkg = {
+      slug,
+      name,
+      priceFrom: Number(fd.get("price")) || 500000,
+      includes,
+    };
+    const res = await fetch("/api/packages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(pkg),
+    });
+    if (!res.ok) {
+      window.alert("Failed to add package.");
+      return;
+    }
+    setItems((prev) => [...prev, pkg]);
     setAdding(false);
   }
 
@@ -180,7 +210,7 @@ export function PackagesManager({ initial }: { initial: PackageState[] }) {
               />
             </label>
             <p className="mt-2 text-xs text-muted">
-              Shown publicly as {formatRupiah(p.priceFrom)} / day
+              Internal rate: {formatRupiah(p.priceFrom)} / day
             </p>
 
             <div className="mt-6 border-t border-line pt-5">

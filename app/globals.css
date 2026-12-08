@@ -9,13 +9,13 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  --color-paper: #ffffff;
-  --color-surface: #f1f7fd;
-  --color-ink: #1b3a5d;
-  --color-muted: #6b7b92;
-  --color-line: #d9e6f5;
-  --color-accent: #2aa7ef;
-  --color-accent-strong: #1283c9;
+  --color-paper: var(--palette-paper, #ffffff);
+  --color-surface: var(--palette-surface, #f1f7fd);
+  --color-ink: var(--palette-ink, #1b3a5d);
+  --color-muted: var(--palette-muted, #6b7b92);
+  --color-line: var(--palette-line, #d9e6f5);
+  --color-accent: var(--palette-accent, #2aa7ef);
+  --color-accent-strong: var(--palette-accent-strong, #1283c9);
   --color-sky-soft: #e3f2fd;
 
   --font-sans: "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;

@@ -65,8 +65,7 @@ export function businessJsonLd() {
     image: `${SITE_URL}/cars/xpander.jpg`,
     telephone: "+62-21-7208-8456",
     email: "halo@nusarentcar.id",
-    priceRange: "Rp 275.000 – Rp 1.850.000",
-    address: {
+      address: {
       "@type": "PostalAddress",
       streetAddress: "Jl. Papanggo 2D No. 12",
       addressLocality: "Tanjung Priok",

@@ -54,6 +54,13 @@ export function BookingsTable({
     setRows((prev) =>
       prev.map((b) => (b.id === id ? { ...b, status } : b)),
     );
+    void fetch(`/api/bookings/${encodeURIComponent(id)}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status }),
+    }).catch(() => {
+      setRows(bookings);
+    });
   }
 
   return (
@@ -117,6 +124,7 @@ export function BookingsTable({
                 <td className="px-4 py-3">
                   <p>{b.car}</p>
                   <p className="text-xs text-muted">{b.location}</p>
+                  {b.notes && <p className="mt-1 max-w-xs whitespace-pre-line break-words text-xs text-muted">{b.notes}</p>}
                 </td>
                 <td className="px-4 py-3">
                   <span className="rounded-md border border-line px-2 py-0.5 text-xs">

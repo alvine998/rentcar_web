@@ -2,18 +2,19 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { BookingsCalendar } from "@/components/admin/bookings-calendar";
-import { BOOKINGS } from "@/lib/admin-data";
 import { HOLIDAYS } from "@/lib/data";
+import { readStore } from "@/lib/store";
 
 export const metadata: Metadata = { title: "Calendar" };
 
 async function CalendarView() {
   await connection();
   const todayISO = new Date().toISOString().slice(0, 10);
+  const { bookings } = await readStore();
 
   return (
     <BookingsCalendar
-      bookings={BOOKINGS}
+      bookings={bookings}
       holidays={HOLIDAYS}
       todayISO={todayISO}
     />

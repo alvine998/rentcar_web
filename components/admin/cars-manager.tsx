@@ -46,13 +46,25 @@ export function CarsManager({ initialCars }: { initialCars: Car[] }) {
   }
 
   function remove(slug: string) {
-    setCars((prev) => prev.filter((c) => c.slug !== slug));
+    void fetch(`/api/cars/${encodeURIComponent(slug)}`, { method: "DELETE" })
+      .then((res) => {
+        if (!res.ok) throw new Error("Delete failed.");
+        setCars((prev) => prev.filter((c) => c.slug !== slug));
+      })
+      .catch((error) => window.alert(error instanceof Error ? error.message : "Delete failed."));
   }
 
   function setPrice(slug: string, price: number) {
-    setCars((prev) =>
-      prev.map((c) => (c.slug === slug ? { ...c, pricePerDay: price } : c)),
-    );
+    void fetch(`/api/cars/${encodeURIComponent(slug)}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pricePerDay: price }),
+    }).then((res) => {
+      if (!res.ok) throw new Error("Price update failed.");
+      setCars((prev) =>
+        prev.map((c) => (c.slug === slug ? { ...c, pricePerDay: price } : c)),
+      );
+    }).catch((error) => window.alert(error instanceof Error ? error.message : "Price update failed."));
   }
 
   async function onPickPhoto(e: React.ChangeEvent<HTMLInputElement>) {
@@ -90,7 +102,7 @@ export function CarsManager({ initialCars }: { initialCars: Car[] }) {
     }
   }
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!modal || uploading) return;
     const fd = new FormData(e.currentTarget);
@@ -116,20 +128,36 @@ export function CarsManager({ initialCars }: { initialCars: Car[] }) {
           : ["regular"],
     };
 
-    if (modal.mode === "edit") {
-      setCars((prev) =>
-        prev.map((c) => (c.slug === modal.car.slug ? { ...c, ...base } : c)),
-      );
-    } else {
-      const car: Car = {
+    try {
+      if (modal.mode === "edit") {
+        const res = await fetch(`/api/cars/${encodeURIComponent(modal.car.slug)}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(base),
+        });
+        if (!res.ok) throw new Error("Failed to save car.");
+        const saved = (await res.json()) as Car;
+        setCars((prev) => prev.map((c) => (c.slug === saved.slug ? saved : c)));
+      } else {
+        const car: Car = {
         ...base,
         slug: `${brand}-${name}-${Date.now()}`
           .toLowerCase()
           .replace(/[^a-z0-9]+/g, "-"),
-      };
-      setCars((prev) => [car, ...prev]);
+        };
+        const res = await fetch("/api/cars", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(car),
+        });
+        if (!res.ok) throw new Error("Failed to add car.");
+        const saved = (await res.json()) as Car;
+        setCars((prev) => [saved, ...prev]);
+      }
+      closeModal();
+    } catch (error) {
+      window.alert(error instanceof Error ? error.message : "Failed to save car.");
     }
-    closeModal();
   }
 
   const editingCar = modal?.mode === "edit" ? modal.car : null;

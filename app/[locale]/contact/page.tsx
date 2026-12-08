@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { BookingForm } from "@/components/booking-form";
 import { HeroFade, Reveal } from "@/components/motion";
 import { JsonLd } from "@/components/json-ld";
-import { CARS, PACKAGES } from "@/lib/data";
-import { getDictionary, hasLocale } from "@/lib/i18n";
+import { getDictionary, hasLocale, type Locale } from "@/lib/i18n";
+import { jakartaDate, getSiteCopy } from "@/lib/site";
+import { readStore } from "@/lib/store";
 import { businessJsonLd, pageMetadata } from "@/lib/seo";
 
 const CHANNEL_ICONS = [Phone, MessageCircle, Mail, Clock];
@@ -61,14 +63,16 @@ export default async function ContactPage(
       {/* Form + details */}
       <section className="border-b border-line">
         <div className="container-site grid gap-12 py-16 lg:grid-cols-[1.25fr_1fr] lg:py-20">
-          <div>
+          <div id="reservation">
             <Reveal>
               <h2 className="text-2xl font-bold tracking-tight">
                 {t.form.title}
               </h2>
               <p className="mt-2 text-muted">{t.form.description}</p>
               <div className="mt-8">
-                <BookingForm form={t.form} packages={PACKAGES} cars={CARS} />
+                <Suspense fallback={<p role="status">{getSiteCopy(locale).loading}</p>}>
+                  <ReservationForm locale={locale} searchParams={props.searchParams} />
+                </Suspense>
               </div>
             </Reveal>
           </div>
@@ -122,5 +126,40 @@ export default async function ContactPage(
         </div>
       </section>
     </>
+  );
+}
+
+async function ReservationForm({
+  locale, searchParams,
+}: {
+  locale: Locale;
+  searchParams: PageProps<"/[locale]/contact">["searchParams"];
+}) {
+  const [{ cars, packages }, query] = await Promise.all([readStore(), searchParams]);
+  const copy = getSiteCopy(locale);
+  const requestedCar = cars.find((car) => car.slug === query.car);
+  const offeredPackages = packages.filter((pkg) => cars.some((car) => car.packages.some((tier) => tier === pkg.slug)));
+  const requestedPackage = offeredPackages.find((pkg) => pkg.slug === query.package);
+  const carPackage = offeredPackages.find((pkg) => requestedCar?.packages.some((tier) => tier === pkg.slug));
+  const service = copy.services.find((item) => item.id === query.service);
+  const servicePackage = service ? offeredPackages.find((pkg) => pkg.slug === "premium") : undefined;
+  const initialPackage = requestedPackage ?? carPackage ?? servicePackage;
+  const initialCar = requestedCar?.packages.some((tier) => tier === initialPackage?.slug)
+    ? requestedCar.slug
+    : "";
+  const initialNotes = service ? `${copy.serviceLabel} · ${service.title}` : "";
+
+  return (
+    <BookingForm
+      key={JSON.stringify([initialPackage?.slug, initialCar, initialNotes])}
+      locale={locale}
+      form={getDictionary(locale).contact.form}
+      packages={offeredPackages.map(({ slug, name }) => ({ slug, name }))}
+      cars={cars.map(({ slug, brand, name, packages }) => ({ slug, brand, name, packages }))}
+      initialPackage={initialPackage?.slug ?? ""}
+      initialCar={initialCar}
+      initialNotes={initialNotes}
+      today={jakartaDate()}
+    />
   );
 }

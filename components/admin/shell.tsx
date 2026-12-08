@@ -12,7 +12,6 @@ import {
   LogOut,
   Package,
 } from "lucide-react";
-import { clearAdminSession } from "@/lib/admin-auth";
 
 const NAV = [
   { href: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -39,9 +38,10 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   }
 
   function logout() {
-    clearAdminSession();
-    router.push("/admin/login");
-    router.refresh();
+    void fetch("/api/admin/logout", { method: "POST" }).finally(() => {
+      router.push("/admin/login");
+      router.refresh();
+    });
   }
 
   return (

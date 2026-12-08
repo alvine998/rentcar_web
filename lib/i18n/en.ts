@@ -1,13 +1,13 @@
 export const en = {
   meta: {
-    title: "ANWA TRANS — Jakarta Car Rental",
+    title: "ANWA TRANS — Exclusive Car Rental in Jakarta",
     description:
-      "Rent clean, late-model cars in Jakarta from Rp 275.000/day, self-drive or with a professional chauffeur. Free delivery within 10 km and booking confirmed within 15 minutes.",
+      "Exclusive car hire in Greater Jakarta for business trips, airport transfers, and special occasions. Request a reservation with ANWA TRANS.",
   },
   nav: {
     home: "Home",
     package: "Package",
-    listCar: "Cars",
+    listCar: "Fleet",
     about: "About Us",
     contact: "Contact Us",
     bookNow: "Book Now",
@@ -21,7 +21,7 @@ export const en = {
   footer: {
     brandLine: "Alur Nyaman, Wujud Amanah",
     description:
-      "Nyaman Armadanya, Jelas Aturannya. ANWA TRANS provides Jakarta car rental with transparent rates, a maintained fleet, and clear terms.",
+      "Exclusive car rental in Jakarta for business travel, airport transfers, and private events.",
     explore: "Explore",
     packages: "Packages",
     contact: "Contact",
@@ -32,95 +32,7 @@ export const en = {
     hours: "Office 08.00 – 21.00 WIB · Roadside 24/7",
     rights: "All rights reserved.",
     photoCredit:
-      "Car photos courtesy of Wikimedia Commons contributors (CC BY-SA). Fleet and rates are sample data.",
-  },
-  home: {
-    hero: {
-      label: "Car rental in Jakarta since 2018",
-      titleLine1: "The car you booked.",
-      titleLine2: "The price you were quoted.",
-      description:
-        "Choose from 120 clean, late-model cars: self-drive from Rp 275.000/day, or ride with a professional chauffeur. We confirm your booking within 15 minutes, deliver free within 10 km, and the quote you get is the price you pay.",
-      primaryCta: "Browse the fleet",
-      secondaryCta: "Compare packages",
-      note: "From Rp 275.000 / day · Free delivery within 10 km",
-      imageCaption: "2023 Mitsubishi Xpander Ultimate",
-    },
-    stats: [
-      { value: "120+", label: "Cars in fleet" },
-      { value: "24/7", label: "Roadside support" },
-      { value: "15 min", label: "Average confirmation" },
-      { value: "4.8/5", label: "Customer rating" },
-    ],
-    fleet: {
-      label: "The fleet",
-      title: "The cars Jakarta books most",
-      viewAll: "View all 10 cars",
-    },
-    packages: {
-      label: "Packages",
-      title: "Three ways to rent. One honest price.",
-      description:
-        "Every package includes insurance and 24/7 roadside assistance. Choose the level of service that fits your trip — with nothing added at handover.",
-      seeDetails: "See {name} details",
-    },
-    steps: {
-      label: "How it works",
-      title: "On the road in four steps",
-      items: [
-        {
-          title: "Choose car & package",
-          description:
-            "Browse the fleet, compare daily rates in Rupiah, and pick Regular, Premium, or VIP.",
-        },
-        {
-          title: "Send your booking",
-          description:
-            "Dates, pickup point, and any extras — we confirm availability within 15 minutes.",
-        },
-        {
-          title: "Verify & pay",
-          description:
-            "Show your licence and ID, then pay by transfer, card, or cash on delivery.",
-        },
-        {
-          title: "Start driving",
-          description:
-            "We deliver the car — or your chauffeur — to your door, inspected and fuelled.",
-        },
-      ],
-    },
-    reviews: {
-      label: "Reviews",
-      title: "What our customers say",
-      rating: "4.8 average from 1,240 rentals",
-      items: [
-        {
-          quote:
-            "Booked an Avanza for a family trip to Puncak. The car was spotless, the rate matched the quote exactly, and the handover took five minutes.",
-          name: "Rizky Pratama",
-          role: "Family trip, Depok",
-        },
-        {
-          quote:
-            "We use the Premium package every week for client visits. Drivers are punctual and know the city — it has taken a lot off our team's plate.",
-          name: "Anindya Sari",
-          role: "Operations, South Jakarta",
-        },
-        {
-          quote:
-            "The Alphard for my sister's wedding was immaculate, and the coordinator handled every schedule change without us lifting a finger.",
-          name: "Budi Hartono",
-          role: "Wedding, Bandung",
-        },
-      ],
-    },
-    cta: {
-      title: "Need a car this week?",
-      description:
-        "Send a booking request and get confirmation within 15 minutes — or chat with us on WhatsApp and ask anything.",
-      bookNow: "Book now",
-    },
+      "Fleet photos from Wikimedia Commons contributors (CC BY-SA).",
   },
   common: {
     all: "All",
@@ -144,15 +56,15 @@ export const en = {
   },
   cars: {
     label: "The fleet",
-    title: "Every car in the fleet",
+    title: "The ANWA TRANS fleet",
     description:
-      "All rates are per 24-hour rental and include basic insurance, a full tank on handover, and 24/7 roadside assistance. Filter by category to find the right fit.",
+      "Find a vehicle by make, model, or category. Select a car to request a reservation.",
   },
   packages: {
     label: "Package",
-    title: "Pick the level of service, not just the car.",
+    title: "Choose the service that fits your trip",
     description:
-      "Regular gives you the keys, Premium puts a chauffeur at the wheel, VIP runs the whole journey for you. Rates below are per day and include everything listed — nothing is added at handover.",
+      "Regular offers self-drive rentals. Premium includes a chauffeur, and VIP pairs an executive vehicle with dedicated trip coordination.",
     mostBooked: "Most booked",
     seePackage: "See {name}",
     compareLabel: "Side by side",
@@ -215,9 +127,9 @@ export const en = {
   },
   packageContent: {
     regular: {
-      tagline: "Self-drive, straightforward rates",
+      tagline: "Self-drive rental",
       description:
-        "Our everyday rental for drivers who want the keys and the freedom to go. Clean, late-model city cars and MPVs with transparent daily rates and no hidden fees.",
+        "Choose a city car or MPV and travel on your own schedule.",
       includes: [
         "24-hour rental period",
         "Unlimited mileage within the city",
@@ -227,9 +139,9 @@ export const en = {
         "24/7 roadside assistance",
       ],
       extras: [
-        "Child seat — Rp 75.000 / rental",
-        "Additional driver — Rp 50.000 / day",
-        "Out-of-city permit — Rp 150.000",
+        "Child seat",
+        "Additional driver",
+        "Out-of-city permit",
       ],
       suitableFor: "Daily errands, weekend trips, small families on a budget",
     },
@@ -247,9 +159,9 @@ export const en = {
         "24/7 trip support line",
       ],
       extras: [
-        "Overtime chauffeur — Rp 75.000 / hour",
-        "Out-of-city trip — from Rp 400.000",
-        "Airport meet & greet — Rp 150.000",
+        "Overtime chauffeur",
+        "Out-of-city trip",
+        "Airport meet & greet",
       ],
       suitableFor: "Business trips, client visits, family days out, airport runs",
     },
@@ -269,7 +181,7 @@ export const en = {
       ],
       extras: [
         "Inter-city package — quoted per route",
-        "Event / wedding decoration — from Rp 500.000",
+        "Event / wedding decoration",
         "Additional security escort — on request",
       ],
       suitableFor: "Executives, weddings, VIP guests, multi-day corporate travel",
@@ -288,9 +200,9 @@ export const en = {
     extrasLabel: "Optional extras",
     addToTrip: "Add to your trip",
     longStay: {
-      title: "Long-stay discount",
+      title: "Long-term rentals",
       description:
-        "Rent 7 days or more and the daily rate drops by 10%. Rent a full month and save 20%. Discounts are applied automatically to your quote.",
+        "Talk to our team about a weekly or monthly rental that suits your itinerary.",
     },
     availableLabel: "Available cars",
     carsInTitle: "Cars in the {name} package",
@@ -307,14 +219,14 @@ export const en = {
             "A valid KTP or passport, a driver's licence (SIM A), and a credit card or deposit for the security hold. International visitors can use an International Driving Permit.",
         },
         {
-          question: "Is fuel included in the daily rate?",
+          question: "Does the package include fuel?",
           answer:
             "Regular rentals are delivered with a full tank and returned with a full tank. Premium and VIP packages include fuel for city travel.",
         },
         {
           question: "Can I take the car out of the city?",
           answer:
-            "Yes. Regular rentals need an out-of-city permit (Rp 150.000). Premium and VIP trips outside the metro are quoted per route — just tell us the destination.",
+            "Yes. Share your destination, travel dates, and preferred package so our team can confirm the trip details.",
         },
         {
           question: "What happens if the car breaks down?",
@@ -330,39 +242,26 @@ export const en = {
   },
   about: {
     label: "About us",
-    title: "A rental company that still answers the phone.",
+    title: "Car rental for the trips you have planned",
     description:
-      "ANWA TRANS makes car rental in Jakarta straightforward. Our approach starts with a simple principle: maintain the fleet honestly, keep prices readable, and handle every booking clearly.",
+      "ANWA TRANS provides car rental and transport in Greater Jakarta. Our team can help you choose a vehicle and arrange your pickup.",
     talkToUs: "Talk to us",
-    imageCaption: "Serviced every 5,000 km in our own workshop",
+    imageCaption: "Toyota Kijang Innova",
     story: {
-      label: "Our story",
-      title: "Built on repeat customers",
+      label: "The trips we serve",
+      title: "From pickup to destination",
       paragraphs: [
-        "The first years were spent learning what actually goes wrong in a rental: cars returned dirty, deposits held for weeks, quotes that grew at the counter. So we fixed the process first — photographed handovers, same-day deposit releases, and a single written quote with no add-ons.",
-        "Word travelled. Half of our bookings today come from customers who have rented with us before, and several corporate clients have been with us since 2019. We plan to keep it that way by growing slowly and servicing every unit in-house.",
-        "Whether you are taking an Avanza to the coast or an Alphard to a wedding, you get the same car condition, the same clear rate, and the same number to call.",
+        "For airport pickups, share your terminal, arrival time, and passenger count so our team can help you choose the right vehicle.",
+        "For business or private events, tell us your pickup point, destination, and the time you need to arrive.",
       ],
     },
     values: {
-      label: "How we work",
-      title: "Three rules we do not bend",
+      label: "Our service",
+      title: "How we can help",
       items: [
-        {
-          title: "We maintain the cars ourselves",
-          description:
-            "Every unit is serviced in our own workshop every 5,000 km and inspected before each handover. If it is not fit for the road, it does not leave the garage.",
-        },
-        {
-          title: "Rates without surprises",
-          description:
-            "The quote you receive is the amount you pay. Insurance, wash, and delivery are already in the number — not added as line items later.",
-        },
-        {
-          title: "People who pick up",
-          description:
-            "Real staff, real hours. Our hotline is answered 24/7, and roadside assistance reaches most Jakarta locations within 45 minutes.",
-        },
+        { title: "Vehicle selection", description: "Choose a city car, MPV, SUV, or executive vehicle for your passengers and luggage." },
+        { title: "Trip planning", description: "Share your schedule, pickup point, and route so we can help arrange the trip." },
+        { title: "Direct support", description: "Reach our team by WhatsApp or phone to discuss your journey." },
       ],
     },
     cta: {
@@ -373,12 +272,12 @@ export const en = {
   },
   contact: {
     label: "Contact us",
-    title: "Tell us where you're going.",
+    title: "Plan your journey",
     description:
-      "Send a booking request and we'll confirm availability within 15 minutes during office hours. Questions about rates, documents, or routes are welcome too.",
+      "Share your travel dates and route. Our team will contact you to confirm availability and rental details.",
     form: {
-      title: "Booking request",
-      description: "Fields marked required help us check availability faster.",
+      title: "Request a reservation",
+      description: "Add your trip details and a WhatsApp number we can reach.",
       fields: {
         name: "Full name",
         phone: "Phone / WhatsApp",
@@ -400,33 +299,15 @@ export const en = {
         location: "e.g. Soekarno-Hatta Terminal 3",
         notes: "Car preference, drop-off point, extra requests…",
       },
-      packages: {
-        regular: "Regular — self-drive",
-        premium: "Premium — with chauffeur",
-        vip: "VIP — flagship & concierge",
-      },
       driverOptions: {
         withDriver: "With Driver",
         noDriver: "No Driver",
       },
-      estimate: {
-        title: "Estimated price",
-        day: "day",
-        days: "days",
-        breakdown: "Daily breakdown",
-        holiday: "Holiday",
-        weekdayRates: "Daily rates",
-        holidaysLabel: "Holiday rate",
-        weekdays: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
-        note: "Rates vary by day of the week and public holidays. The final price is confirmed by our team — package choice, driver options, and long-stay discounts may change the total.",
-      },
-      submit: "Send booking request",
-      note: "No payment required to send a request. We hold the car for 2 hours after confirmation.",
+      submit: "Send Request",
+      note: "Our team will contact you to confirm availability and discuss your trip.",
       success: {
         title: "Booking request received",
-        description:
-          "Our team will confirm availability within 15 minutes during office hours. For urgent requests, call (021) 7208 8456.",
-        again: "Send another request",
+        description: "Keep your request number handy when contacting our team.",
       },
     },
     otherWays: "Other ways to reach us",

@@ -2,15 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CalendarClock, CarFront, CircleDollarSign, Clock3 } from "lucide-react";
 import { BookingsTable } from "@/components/admin/bookings-table";
-import { BOOKINGS } from "@/lib/admin-data";
-import { CARS, PACKAGES, formatRupiah } from "@/lib/data";
+import { formatRupiah, type PackageTier } from "@/lib/data";
+import { readStore } from "@/lib/store";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
-export default function DashboardPage() {
-  const totalBookings = BOOKINGS.length;
-  const pending = BOOKINGS.filter((b) => b.status === "pending").length;
-  const revenue = BOOKINGS
+export default async function DashboardPage() {
+  const { cars, packages, bookings } = await readStore();
+  const totalBookings = bookings.length;
+  const pending = bookings.filter((b) => b.status === "pending").length;
+  const revenue = bookings
     .filter((b) =>
       ["confirmed", "ongoing", "completed"].includes(b.status),
     )
@@ -19,7 +20,7 @@ export default function DashboardPage() {
   const stats = [
     {
       label: "Fleet units",
-      value: String(CARS.length),
+      value: String(cars.length),
       hint: "Active vehicles",
       icon: CarFront,
     },
@@ -84,9 +85,11 @@ export default function DashboardPage() {
           Fleet distribution by package
         </h3>
         <div className="mt-5 space-y-4">
-          {PACKAGES.map((p) => {
-            const count = CARS.filter((c) => c.packages.includes(p.slug)).length;
-            const pct = Math.round((count / CARS.length) * 100);
+          {packages.map((p) => {
+            const count = cars.filter((c) =>
+              c.packages.includes(p.slug as PackageTier),
+            ).length;
+            const pct = cars.length ? Math.round((count / cars.length) * 100) : 0;
             return (
               <div key={p.slug}>
                 <div className="flex items-baseline justify-between text-sm">
@@ -120,7 +123,7 @@ export default function DashboardPage() {
             View all
           </Link>
         </div>
-        <BookingsTable bookings={BOOKINGS} limit={5} showFilters={false} />
+        <BookingsTable bookings={bookings} limit={5} showFilters={false} />
       </section>
     </div>
   );
