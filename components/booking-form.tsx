@@ -22,7 +22,6 @@ export function BookingForm({
   const [reference, setReference] = useState("");
   const [pkg, setPkg] = useState(initialPackage);
   const [car, setCar] = useState(initialCar);
-  const [driver, setDriver] = useState(initialPackage === "premium" || initialPackage === "vip" ? "with-driver" : "");
   const [pickup, setPickup] = useState("");
   const [dropoff, setDropoff] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -31,7 +30,6 @@ export function BookingForm({
 
   function onPackageChange(value: string) {
     setPkg(value);
-    setDriver(value === "premium" || value === "vip" ? "with-driver" : "");
     if (!cars.some((item) => item.slug === car && item.packages.some((tier) => tier === value))) {
       setCar("");
     }
@@ -66,7 +64,7 @@ export function BookingForm({
               phone: data.get("phone"),
               carSlug: car,
               package: pkg,
-              driver: driver === "with-driver",
+              driver: true,
               pickup,
               ret: dropoff,
               location: data.get("location"),
@@ -124,15 +122,7 @@ export function BookingForm({
         </select>
       </Field>
       <Field label={form.fields.driver}>
-        <select required name="driver" value={driver} onChange={(event) => setDriver(event.target.value)} className="input">
-          <option value="" disabled>
-            {form.placeholders.driver}
-          </option>
-          <option value="with-driver">
-            {form.driverOptions.withDriver}
-          </option>
-          <option value="no-driver">{form.driverOptions.noDriver}</option>
-        </select>
+        <div className="input bg-paper">{form.driverOptions.withDriver}</div>
       </Field>
       <Field label={form.fields.car} className="sm:col-span-2">
         <select

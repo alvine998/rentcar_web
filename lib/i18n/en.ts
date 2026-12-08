@@ -64,7 +64,7 @@ export const en = {
     label: "Package",
     title: "Choose the service that fits your trip",
     description:
-      "Regular offers self-drive rentals. Premium includes a chauffeur, and VIP pairs an executive vehicle with dedicated trip coordination.",
+      "Every ANWA TRANS rental includes a driver. Choose Regular, Premium, or VIP based on the amenities and trip support you need.",
     mostBooked: "Most booked",
     seePackage: "See {name}",
     compareLabel: "Side by side",
@@ -77,10 +77,9 @@ export const en = {
         premium: "12 h + driver",
         vip: "14 h + driver",
       },
-      { feature: "Self-drive", regular: true, premium: false, vip: false },
       {
-        feature: "Professional chauffeur",
-        regular: false,
+        feature: "Driver included",
+        regular: true,
         premium: true,
         vip: true,
       },
@@ -127,11 +126,12 @@ export const en = {
   },
   packageContent: {
     regular: {
-      tagline: "Self-drive rental",
+      tagline: "Driver included",
       description:
-        "Choose a city car or MPV and travel on your own schedule.",
+        "Choose a city car or MPV with a driver for your trip.",
       includes: [
         "24-hour rental period",
+        "Driver included",
         "Unlimited mileage within the city",
         "Basic insurance (all risk)",
         "Free delivery within 10 km",
@@ -216,7 +216,7 @@ export const en = {
         {
           question: "What documents do I need to rent a car?",
           answer:
-            "A valid KTP or passport, a driver's licence (SIM A), and a credit card or deposit for the security hold. International visitors can use an International Driving Permit.",
+            "A valid KTP or passport and a credit card or deposit for the security hold. Every rental includes a driver.",
         },
         {
           question: "Does the package include fuel?",
@@ -282,7 +282,7 @@ export const en = {
         name: "Full name",
         phone: "Phone / WhatsApp",
         package: "Package",
-        driver: "Driver",
+        driver: "Driver (required)",
         car: "Car",
         pickupDate: "Pickup date",
         returnDate: "Return date",
@@ -293,7 +293,6 @@ export const en = {
         name: "Jane Doe",
         phone: "+62 812 0000 0000",
         package: "Choose a package",
-        driver: "Choose an option",
         car: "Choose a car",
         carFirst: "Select a package first",
         location: "e.g. Soekarno-Hatta Terminal 3",
@@ -301,7 +300,6 @@ export const en = {
       },
       driverOptions: {
         withDriver: "With Driver",
-        noDriver: "No Driver",
       },
       submit: "Send Request",
       note: "Our team will contact you to confirm availability and discuss your trip.",

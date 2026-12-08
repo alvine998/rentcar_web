@@ -66,7 +66,7 @@ export const id: Dictionary = {
     label: "Paket",
     title: "Pilih layanan untuk perjalanan Anda",
     description:
-      "Regular untuk lepas kunci, Premium untuk perjalanan dengan sopir, dan VIP untuk kendaraan eksekutif dengan pendampingan perjalanan.",
+      "Semua paket sewa mobil ANWA TRANS sudah termasuk sopir. Pilih Regular, Premium, atau VIP sesuai fasilitas dan kebutuhan perjalanan.",
     mostBooked: "Paling banyak dipesan",
     seePackage: "Lihat {name}",
     compareLabel: "Berdampingan",
@@ -79,10 +79,9 @@ export const id: Dictionary = {
         premium: "12 jam + sopir",
         vip: "14 jam + sopir",
       },
-      { feature: "Lepas kunci", regular: true, premium: false, vip: false },
       {
-        feature: "Sopir profesional",
-        regular: false,
+        feature: "Dengan sopir",
+        regular: true,
         premium: true,
         vip: true,
       },
@@ -134,11 +133,12 @@ export const id: Dictionary = {
   },
   packageContent: {
     regular: {
-      tagline: "Lepas kunci",
+      tagline: "Dengan sopir",
       description:
-        "Sewa mobil kota atau MPV untuk perjalanan dengan jadwal Anda sendiri.",
+        "Sewa mobil kota atau MPV bersama sopir untuk perjalanan sesuai jadwal Anda.",
       includes: [
         "Periode sewa 24 jam",
+        "Sopir",
         "Tanpa batas kilometer dalam kota",
         "Asuransi dasar (all risk)",
         "Gratis antar dalam 10 km",
@@ -225,7 +225,7 @@ export const id: Dictionary = {
         {
           question: "Dokumen apa yang dibutuhkan untuk menyewa mobil?",
           answer:
-            "KTP atau paspor yang masih berlaku, SIM A, serta kartu kredit atau deposit untuk jaminan. Wisatawan asing dapat menggunakan International Driving Permit.",
+            "KTP atau paspor yang masih berlaku serta kartu kredit atau deposit untuk jaminan. Semua sewa mobil sudah termasuk sopir.",
         },
         {
           question: "Apakah bahan bakar termasuk dalam paket?",
@@ -292,7 +292,7 @@ export const id: Dictionary = {
         name: "Nama lengkap",
         phone: "Telepon / WhatsApp",
         package: "Paket",
-        driver: "Sopir",
+        driver: "Sopir (wajib)",
         car: "Mobil",
         pickupDate: "Tanggal jemput",
         returnDate: "Tanggal kembali",
@@ -303,7 +303,6 @@ export const id: Dictionary = {
         name: "Budi Santoso",
         phone: "+62 812 0000 0000",
         package: "Pilih paket",
-        driver: "Pilih salah satu",
         car: "Pilih mobil",
         carFirst: "Pilih paket terlebih dahulu",
         location: "mis. Terminal 3 Soekarno-Hatta",
@@ -311,7 +310,6 @@ export const id: Dictionary = {
       },
       driverOptions: {
         withDriver: "Dengan Sopir",
-        noDriver: "Tanpa Sopir",
       },
       submit: "Kirim Permintaan",
       note: "Tim kami akan menghubungi Anda untuk mengonfirmasi ketersediaan dan membahas detail perjalanan.",

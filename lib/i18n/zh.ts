@@ -66,7 +66,7 @@ export const zh: Dictionary = {
     label: "套餐",
     title: "选择适合您行程的服务",
     description:
-      "Regular 提供自驾租车，Premium 配备司机，VIP 提供行政车型及专人协调服务。",
+      "ANWA TRANS 所有租车套餐均配司机。您可根据所需服务选择 Regular、Premium 或 VIP。",
     mostBooked: "最受欢迎",
     seePackage: "查看 {name}",
     compareLabel: "逐项对比",
@@ -79,8 +79,7 @@ export const zh: Dictionary = {
         premium: "12 小时 + 司机",
         vip: "14 小时 + 司机",
       },
-      { feature: "自驾", regular: true, premium: false, vip: false },
-      { feature: "专业司机", regular: false, premium: true, vip: true },
+      { feature: "配司机", regular: true, premium: true, vip: true },
       {
         feature: "燃油",
         regular: "满油取还",
@@ -124,11 +123,12 @@ export const zh: Dictionary = {
   },
   packageContent: {
     regular: {
-      tagline: "自驾租车",
+      tagline: "配司机出行",
       description:
-        "选择城市用车或多功能车，按自己的安排出行。",
+        "选择城市用车或多功能车，配司机按您的行程出发。",
       includes: [
         "24 小时租期",
+        "配司机",
         "市区不限里程",
         "基本保险（全险）",
         "10 公里内免费送车",
@@ -213,7 +213,7 @@ export const zh: Dictionary = {
         {
           question: "租车需要哪些证件？",
           answer:
-            "有效的 KTP 或护照、驾照（SIM A），以及用于押金冻结的信用卡或押金。外国游客可使用国际驾照（IDP）。",
+            "有效的 KTP 或护照，以及用于押金担保的信用卡或押金。所有租车均配司机。",
         },
         {
           question: "套餐包含燃油吗？",
@@ -279,7 +279,7 @@ export const zh: Dictionary = {
         name: "姓名",
         phone: "电话 / WhatsApp",
         package: "套餐",
-        driver: "司机",
+        driver: "司机（必选）",
         car: "车型",
         pickupDate: "取车日期",
         returnDate: "还车日期",
@@ -290,7 +290,6 @@ export const zh: Dictionary = {
         name: "张伟",
         phone: "+62 812 0000 0000",
         package: "选择套餐",
-        driver: "请选择",
         car: "选择车型",
         carFirst: "请先选择套餐",
         location: "例如：苏加诺-哈达机场 T3 航站楼",
@@ -298,7 +297,6 @@ export const zh: Dictionary = {
       },
       driverOptions: {
         withDriver: "配司机",
-        noDriver: "不配司机",
       },
       submit: "发送申请",
       note: "我们将与您联系，确认车辆及行程细节。",

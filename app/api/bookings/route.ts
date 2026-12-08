@@ -20,6 +20,9 @@ export async function POST(request: Request) {
   if (!body || typeof body !== "object") {
     return NextResponse.json({ error: "Invalid reservation request." }, { status: 400 });
   }
+  if (body.driver !== true) {
+    return NextResponse.json({ error: "All reservations require a driver." }, { status: 400 });
+  }
   const text = (key: string) => typeof body[key] === "string" ? body[key].trim() : "";
   const name = text("name");
   const phone = text("phone");
@@ -48,7 +51,7 @@ export async function POST(request: Request) {
     phone,
     car: `${car.brand} ${car.name}`,
     package: tier,
-    driver: body.driver === true,
+    driver: true,
     pickup,
     ret,
     location,
