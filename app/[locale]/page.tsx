@@ -16,6 +16,9 @@ import { businessJsonLd, pageMetadata } from "@/lib/seo";
 import { getSiteCopy, reservationHref, WHATSAPP_URL } from "@/lib/site";
 import { readStore } from "@/lib/store";
 
+// Unmatched asset URLs can reach this page with an invalid locale and return a 404.
+export const instant = false;
+
 const HERO_IMAGE = "/cars/executive-hero.webp";
 const SERVICE_ICONS = [Plane, BriefcaseBusiness, Sparkles];
 const PACKAGE_ICONS = { regular: KeyRound, premium: CarFront, vip: HeartHandshake };

@@ -64,6 +64,14 @@ async function createDatabase(connection: mysql.Connection): Promise<void> {
   );
 }
 
+async function hasInitializedTables(connection: mysql.PoolConnection): Promise<boolean> {
+  const [tables] = await connection.execute<mysql.RowDataPacket[]>(
+    `SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = ? AND TABLE_NAME IN (?, ?, ?)`,
+    [database, "cars", "packages", "bookings"],
+  );
+  return tables.length === 3;
+}
+
 async function ensureDatabase(): Promise<void> {
   if (useTls && !password) throw new Error("Set MYSQL_PASSWORD to connect to MySQL over TLS.");
 
@@ -88,7 +96,9 @@ async function ensureDatabase(): Promise<void> {
           );
           if (schemas.length === 0) await createDatabase(pooled);
         }
-        await initDatabase(pooled);
+        if (!(await hasInitializedTables(pooled))) {
+          await initDatabase(pooled);
+        }
       } finally {
         pooled.release();
       }
