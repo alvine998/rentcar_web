@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Pencil, Plus, Trash2, X } from "lucide-react";
+import { ConfirmDialog } from "@/components/admin/confirm-dialog";
 import { formatRupiah } from "@/lib/data";
 
 type PackageState = {
@@ -12,10 +13,17 @@ type PackageState = {
   includes: string[];
 };
 
+type DeleteTarget =
+  | { kind: "package"; pkg: PackageState }
+  | { kind: "include"; slug: string; index: number; label: string };
+
 export function PackagesManager({ initial }: { initial: PackageState[] }) {
   const [items, setItems] = useState<PackageState[]>(initial);
   const [adding, setAdding] = useState(false);
   const [editingName, setEditingName] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<DeleteTarget | null>(null);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   function setPrice(slug: string, price: number) {
     setItems((prev) =>
@@ -41,18 +49,12 @@ export function PackagesManager({ initial }: { initial: PackageState[] }) {
     });
   }
 
-  function removeInclude(slug: string, index: number) {
-    const pkg = items.find((p) => p.slug === slug);
-    if (!pkg) return;
-    const includes = pkg.includes.filter((_, i) => i !== index);
-    setItems((prev) =>
-      prev.map((p) => (p.slug === slug ? { ...p, includes } : p)),
-    );
-    void fetch(`/api/packages/${encodeURIComponent(slug)}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ includes }),
-    });
+  function requestIncludeDelete(slug: string, index: number) {
+    const pkg = items.find((item) => item.slug === slug);
+    const label = pkg?.includes[index];
+    if (!pkg || label === undefined) return;
+    setDeleteTarget({ kind: "include", slug, index, label });
+    setDeleteError(null);
   }
 
   function addInclude(slug: string, value: string) {
@@ -73,17 +75,47 @@ export function PackagesManager({ initial }: { initial: PackageState[] }) {
     });
   }
 
-  function removePackage(slug: string) {
-    const pkg = items.find((p) => p.slug === slug);
-    if (
-      !window.confirm(
-        `Delete the "${pkg?.name ?? slug}" package? This cannot be undone.`,
-      )
-    ) {
-      return;
+  async function confirmDelete() {
+    if (!deleteTarget || deleting) return;
+    const target = deleteTarget;
+    setDeleting(true);
+    setDeleteError(null);
+    try {
+      if (target.kind === "package") {
+        const response = await fetch(`/api/packages/${encodeURIComponent(target.pkg.slug)}`, {
+          method: "DELETE",
+        });
+        if (!response.ok) throw new Error("Could not delete this package.");
+        setItems((prev) => prev.filter((item) => item.slug !== target.pkg.slug));
+      } else {
+        const pkg = items.find((item) => item.slug === target.slug);
+        if (!pkg) throw new Error("Could not find this package.");
+        const includes = pkg.includes.filter((_, index) => index !== target.index);
+        const response = await fetch(`/api/packages/${encodeURIComponent(target.slug)}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ includes }),
+        });
+        if (!response.ok) throw new Error("Could not remove this inclusion.");
+        setItems((prev) =>
+          prev.map((item) => item.slug === target.slug ? { ...item, includes } : item),
+        );
+      }
+      setDeleteTarget(null);
+    } catch (error) {
+      const fallback = target.kind === "package"
+        ? "Could not delete this package."
+        : "Could not remove this inclusion.";
+      setDeleteError(error instanceof Error ? error.message : fallback);
+    } finally {
+      setDeleting(false);
     }
-    setItems((prev) => prev.filter((p) => p.slug !== slug));
-    void fetch(`/api/packages/${encodeURIComponent(slug)}`, { method: "DELETE" });
+  }
+
+  function closeDeleteDialog() {
+    if (deleting) return;
+    setDeleteTarget(null);
+    setDeleteError(null);
   }
 
   async function createPackage(e: React.FormEvent<HTMLFormElement>) {
@@ -187,7 +219,10 @@ export function PackagesManager({ initial }: { initial: PackageState[] }) {
                 </button>
                 <button
                   type="button"
-                  onClick={() => removePackage(p.slug)}
+                  onClick={() => {
+                    setDeleteTarget({ kind: "package", pkg: p });
+                    setDeleteError(null);
+                  }}
                   aria-label="Delete package"
                   className="text-muted transition-colors hover:text-red-600"
                 >
@@ -225,7 +260,7 @@ export function PackagesManager({ initial }: { initial: PackageState[] }) {
                     <span className="flex-1">{item}</span>
                     <button
                       type="button"
-                      onClick={() => removeInclude(p.slug, index)}
+                      onClick={() => requestIncludeDelete(p.slug, index)}
                       aria-label="Remove inclusion"
                       className="text-muted opacity-0 transition-opacity hover:text-red-600 group-hover:opacity-100"
                     >
@@ -367,6 +402,22 @@ export function PackagesManager({ initial }: { initial: PackageState[] }) {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <ConfirmDialog
+        open={Boolean(deleteTarget)}
+        title={deleteTarget?.kind === "include"
+          ? `Remove “${deleteTarget.label}” inclusion?`
+          : `Delete ${deleteTarget ? `“${deleteTarget.pkg.name}”` : "package"}?`}
+        description={deleteTarget?.kind === "include"
+          ? "This removes the inclusion from the package."
+          : "This removes the package from the catalogue and cannot be undone."}
+        confirmLabel={deleteTarget?.kind === "include" ? "Remove inclusion" : "Delete package"}
+        busyLabel={deleteTarget?.kind === "include" ? "Removing…" : "Deleting…"}
+        busy={deleting}
+        error={deleteError}
+        onConfirm={() => void confirmDelete()}
+        onCancel={closeDeleteDialog}
+      />
     </div>
   );
 }

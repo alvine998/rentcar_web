@@ -108,23 +108,12 @@
 .site-brand {
   display: inline-flex;
   align-items: center;
-  gap: .7rem;
   flex-shrink: 0;
   line-height: 1.2;
 }
-.site-brand-mark {
-  display: grid;
-  width: 42px;
-  height: 42px;
-  place-items: center;
-  background: var(--site-night);
-  color: var(--site-gold);
-  border: 1px solid #7b664b;
-  border-radius: .45rem;
-}
-.site-brand strong, .site-brand small { display: block; }
-.site-brand strong { font-size: .95rem; letter-spacing: .15em; }
-.site-brand small { margin-top: .23rem; color: var(--color-muted); font-size: .68rem; }
+.site-brand-copy { display: block; }
+.site-brand-logo { display: block; width: clamp(8.5rem, 14vw, 11rem); height: auto; }
+.site-brand small { display: block; margin-top: .15rem; color: var(--color-muted); font-size: .66rem; }
 .public-nav-links, .public-nav-actions { display: flex; align-items: center; }
 .public-nav-links { gap: clamp(.8rem, 1.7vw, 1.65rem); }
 .public-nav-links > a:not(.site-button) {
@@ -312,7 +301,7 @@
   transition: border-color .2s, box-shadow .2s;
 }
 .fleet-card:hover, .fleet-card:focus-within { border-color: #c7a97f; box-shadow: 0 12px 26px #261a0c10; }
-.fleet-card-image { position: relative; aspect-ratio: 1.66; overflow: hidden; background: var(--color-surface); }
+.fleet-card-image { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--color-surface); }
 .fleet-card-image img { transition: transform .4s; }
 .fleet-card:hover img { transform: scale(1.04); }
 .fleet-category {
@@ -469,9 +458,8 @@
   .executive-hero-image { object-position: 88% center; }
   .executive-hero .hero-actions .site-button { gap: .45rem; padding-inline: .65rem; }
   .executive-hero .site-button-gold > svg:first-child { display: none; }
-  .site-brand strong { font-size: .84rem; }
+  .site-brand-logo { width: clamp(7rem, 36vw, 8.75rem); }
   .site-brand small { font-size: .62rem; }
-  .site-brand-mark { width: 36px; height: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .public-site *, .public-site *::before, .public-site *::after {

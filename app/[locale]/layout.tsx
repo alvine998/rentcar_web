@@ -10,6 +10,8 @@ import { getDictionary, hasLocale, locales, type Locale } from "@/lib/i18n";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import { readStore } from "@/lib/store";
 
+export const instant = false;
+
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }

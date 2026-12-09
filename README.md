@@ -20,6 +20,24 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## TiDB Cloud
+
+Set the following server-side variables in `.env.local` or in your deployment environment. Use the host, username, and password from the TiDB Cloud connection dialog.
+
+```dotenv
+MYSQL_HOST=your-gateway.tidbcloud.com
+MYSQL_PORT=4000
+MYSQL_USER=your-prefix.root
+MYSQL_PASSWORD=
+MYSQL_CONNECTION_DATABASE=sys
+MYSQL_DATABASE=anwatrans
+MYSQL_SSL=true
+```
+
+Fill in `MYSQL_PASSWORD` and restart the app to connect. Escape a literal `$` as `\$` when entering the password in a Next.js environment file. The app uses bundled data for reads while the password is blank.
+
+`MYSQL_CONNECTION_DATABASE` selects `sys` when opening the connection. The app creates and queries its cars, packages, and bookings tables in `MYSQL_DATABASE`. If `MYSQL_CONNECTION_DATABASE` is omitted, the driver connects directly to `MYSQL_DATABASE`. [TiDB database schemas](https://docs.pingcap.com/tidbcloud/database-schema-concepts/)
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

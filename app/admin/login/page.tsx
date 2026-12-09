@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { CarFront, Eye, EyeOff, Lock } from "lucide-react";
+import Image from "next/image";
+import { Eye, EyeOff, Lock } from "lucide-react";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -42,13 +43,16 @@ export default function AdminLoginPage() {
         className="w-full max-w-md"
       >
         <div className="mb-8 text-center">
-          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-md bg-accent text-white">
-            <CarFront className="h-6 w-6" aria-hidden />
-          </span>
-          <h1 className="mt-5 text-2xl font-semibold tracking-tight">
-            ANWA TRANS
-          </h1>
-          <p className="label mt-2 text-muted">Admin console</p>
+          <Image
+            src="/brand/anwa-trans-roadway.png"
+            alt="ANWA TRANS"
+            width={2172}
+            height={724}
+            loading="eager"
+            className="mx-auto h-auto w-64 max-w-full"
+          />
+          <h1 className="sr-only">ANWA TRANS</h1>
+          <p className="label mt-3 text-muted">Admin console</p>
         </div>
 
         <form

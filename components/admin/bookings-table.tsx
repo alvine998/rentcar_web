@@ -13,7 +13,7 @@ import { formatRupiah, type PackageTier } from "@/lib/data";
 const STATUS_STYLES: Record<BookingStatus, string> = {
   pending: "bg-amber-50 text-amber-700 border-amber-200",
   confirmed: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  ongoing: "bg-sky-50 text-sky-700 border-sky-200",
+  ongoing: "bg-amber-50 text-amber-800 border-amber-200",
   completed: "bg-zinc-100 text-zinc-600 border-zinc-200",
   cancelled: "bg-red-50 text-red-700 border-red-200",
 };

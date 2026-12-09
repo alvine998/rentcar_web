@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { CarsManager } from "@/components/admin/cars-manager";
 import { readStore } from "@/lib/store";
 
 export const metadata: Metadata = { title: "Fleet Management" };
 
-export default async function CarsAdminPage() {
-  const { cars } = await readStore();
+export default function CarsAdminPage() {
   return (
     <div className="mx-auto max-w-6xl">
       <p className="label text-accent">Content</p>
@@ -16,8 +16,15 @@ export default async function CarsAdminPage() {
         and booking estimates.
       </p>
       <div className="mt-8">
-        <CarsManager initialCars={cars} />
+        <Suspense fallback={<div role="status" className="h-80 animate-pulse rounded-xl border border-line bg-surface">Loading fleet…</div>}>
+          <CarsContent />
+        </Suspense>
       </div>
     </div>
   );
+}
+
+async function CarsContent() {
+  const { cars } = await readStore();
+  return <CarsManager initialCars={cars} />;
 }

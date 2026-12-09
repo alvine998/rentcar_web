@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowRight, CalendarClock, CarFront, CircleDollarSign, Clock3 } from "lucide-react";
 import { BookingsTable } from "@/components/admin/bookings-table";
@@ -7,7 +8,32 @@ import { readStore } from "@/lib/store";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
-export default async function DashboardPage() {
+export default function DashboardPage() {
+  return (
+    <div className="mx-auto max-w-6xl">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="label text-accent">Overview</p>
+          <h2 className="mt-2 text-2xl font-semibold tracking-tight">
+            Welcome back, Admin
+          </h2>
+        </div>
+        <Link
+          href="/admin/bookings"
+          className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-accent-strong"
+        >
+          Manage bookings
+          <ArrowRight className="h-4 w-4" aria-hidden />
+        </Link>
+      </div>
+      <Suspense fallback={<div role="status" className="mt-8 h-[34rem] animate-pulse rounded-xl border border-line bg-surface">Loading dashboard…</div>}>
+        <DashboardContent />
+      </Suspense>
+    </div>
+  );
+}
+
+async function DashboardContent() {
   const { cars, packages, bookings } = await readStore();
   const totalBookings = bookings.length;
   const pending = bookings.filter((b) => b.status === "pending").length;
@@ -45,23 +71,7 @@ export default async function DashboardPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-6xl">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="label text-accent">Overview</p>
-          <h2 className="mt-2 text-2xl font-semibold tracking-tight">
-            Welcome back, Admin
-          </h2>
-        </div>
-        <Link
-          href="/admin/bookings"
-          className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-accent-strong"
-        >
-          Manage bookings
-          <ArrowRight className="h-4 w-4" aria-hidden />
-        </Link>
-      </div>
-
+    <>
       {/* Stat cards */}
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((s) => (
@@ -125,6 +135,6 @@ export default async function DashboardPage() {
         </div>
         <BookingsTable bookings={bookings} limit={5} showFilters={false} />
       </section>
-    </div>
+    </>
   );
 }

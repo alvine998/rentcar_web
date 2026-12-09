@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { BookingsTable } from "@/components/admin/bookings-table";
 import { readStore } from "@/lib/store";
 
 export const metadata: Metadata = { title: "Booking Management" };
 
-export default async function BookingsAdminPage() {
-  const { bookings } = await readStore();
+export default function BookingsAdminPage() {
   return (
     <div className="mx-auto max-w-6xl">
       <p className="label text-accent">Operations</p>
@@ -15,8 +15,15 @@ export default async function BookingsAdminPage() {
         dropdown as the trip progresses.
       </p>
       <div className="mt-8">
-        <BookingsTable bookings={bookings} />
+        <Suspense fallback={<div role="status" className="h-80 animate-pulse rounded-xl border border-line bg-surface">Loading bookings…</div>}>
+          <BookingsContent />
+        </Suspense>
       </div>
     </div>
   );
+}
+
+async function BookingsContent() {
+  const { bookings } = await readStore();
+  return <BookingsTable bookings={bookings} />;
 }

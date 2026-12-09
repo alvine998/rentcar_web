@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { Pencil, Plus, Trash2, Upload, X } from "lucide-react";
+import { ConfirmDialog } from "@/components/admin/confirm-dialog";
 import { formatRupiah, type Car, type PackageTier } from "@/lib/data";
 
 const CATEGORIES = ["City", "MPV", "SUV", "Luxury"] as const;
@@ -31,6 +32,9 @@ export function CarsManager({ initialCars }: { initialCars: Car[] }) {
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [editingPrice, setEditingPrice] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<Car | null>(null);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   function openModal(next: ModalState) {
     setModal(next);
@@ -45,13 +49,29 @@ export function CarsManager({ initialCars }: { initialCars: Car[] }) {
     setUploadError(null);
   }
 
-  function remove(slug: string) {
-    void fetch(`/api/cars/${encodeURIComponent(slug)}`, { method: "DELETE" })
-      .then((res) => {
-        if (!res.ok) throw new Error("Delete failed.");
-        setCars((prev) => prev.filter((c) => c.slug !== slug));
-      })
-      .catch((error) => window.alert(error instanceof Error ? error.message : "Delete failed."));
+  async function remove() {
+    if (!deleteTarget || deleting) return;
+    const car = deleteTarget;
+    setDeleting(true);
+    setDeleteError(null);
+    try {
+      const response = await fetch(`/api/cars/${encodeURIComponent(car.slug)}`, {
+        method: "DELETE",
+      });
+      if (!response.ok) throw new Error("Could not delete this car.");
+      setCars((prev) => prev.filter((item) => item.slug !== car.slug));
+      setDeleteTarget(null);
+    } catch (error) {
+      setDeleteError(error instanceof Error ? error.message : "Could not delete this car.");
+    } finally {
+      setDeleting(false);
+    }
+  }
+
+  function closeDeleteDialog() {
+    if (deleting) return;
+    setDeleteTarget(null);
+    setDeleteError(null);
   }
 
   function setPrice(slug: string, price: number) {
@@ -285,7 +305,10 @@ export function CarsManager({ initialCars }: { initialCars: Car[] }) {
                     </button>
                     <button
                       type="button"
-                      onClick={() => remove(car.slug)}
+                      onClick={() => {
+                        setDeleteTarget(car);
+                        setDeleteError(null);
+                      }}
                       className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line px-2.5 text-xs text-muted transition-colors hover:border-red-300 hover:text-red-600"
                     >
                       <Trash2 className="h-3.5 w-3.5" aria-hidden />
@@ -495,6 +518,18 @@ export function CarsManager({ initialCars }: { initialCars: Car[] }) {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <ConfirmDialog
+        open={Boolean(deleteTarget)}
+        title={`Delete ${deleteTarget ? `${deleteTarget.brand} ${deleteTarget.name}` : "car"}?`}
+        description="This removes the vehicle from the fleet and cannot be undone."
+        confirmLabel="Delete car"
+        busyLabel="Deleting…"
+        busy={deleting}
+        error={deleteError}
+        onConfirm={() => void remove()}
+        onCancel={closeDeleteDialog}
+      />
     </div>
   );
 }

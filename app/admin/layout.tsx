@@ -24,7 +24,7 @@ export default async function AdminLayout({
       lang="en"
       className="h-full antialiased"
     >
-      <body className="min-h-full bg-paper text-ink">
+      <body className="admin-site min-h-full bg-paper text-ink">
         <AdminShell>{children}</AdminShell>
       </body>
     </html>

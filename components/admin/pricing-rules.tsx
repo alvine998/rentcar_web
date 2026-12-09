@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { CalendarDays, Percent, Plus, Trash2 } from "lucide-react";
+import { ConfirmDialog } from "@/components/admin/confirm-dialog";
 import {
   DAY_MULTIPLIERS,
   HOLIDAYS,
@@ -19,6 +20,7 @@ export function PricingRules({ sampleBase }: { sampleBase: number }) {
   const [holidayMultiplier, setHolidayMultiplier] =
     useState(HOLIDAY_MULTIPLIER);
   const [holidays, setHolidays] = useState<Holiday[]>(HOLIDAYS);
+  const [deleteHolidayIndex, setDeleteHolidayIndex] = useState<number | null>(null);
 
   function setMultiplier(index: number, percent: number) {
     setMultipliers((prev) =>
@@ -38,13 +40,20 @@ export function PricingRules({ sampleBase }: { sampleBase: number }) {
     e.currentTarget.reset();
   }
 
+  function removeHoliday() {
+    if (deleteHolidayIndex === null) return;
+    setHolidays((prev) => prev.filter((_, index) => index !== deleteHolidayIndex));
+    setDeleteHolidayIndex(null);
+  }
+
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className="rounded-xl border border-line bg-surface p-6"
-    >
+    <>
+      <motion.section
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className="rounded-xl border border-line bg-surface p-6"
+      >
       <div className="flex items-center gap-2">
         <Percent className="h-4 w-4 text-accent" aria-hidden />
         <h2 className="text-lg font-semibold tracking-tight">Pricing rules</h2>
@@ -126,9 +135,7 @@ export function PricingRules({ sampleBase }: { sampleBase: number }) {
               <span className="flex-1">{h.name}</span>
               <button
                 type="button"
-                onClick={() =>
-                  setHolidays((prev) => prev.filter((_, idx) => idx !== i))
-                }
+                onClick={() => setDeleteHolidayIndex(i)}
                 aria-label="Remove holiday"
                 className="text-muted opacity-0 transition-opacity hover:text-red-600 group-hover:opacity-100"
               >
@@ -169,6 +176,16 @@ export function PricingRules({ sampleBase }: { sampleBase: number }) {
           </button>
         </form>
       </div>
-    </motion.section>
+      </motion.section>
+      <ConfirmDialog
+        open={deleteHolidayIndex !== null}
+        title={`Remove ${deleteHolidayIndex === null ? "holiday" : `“${holidays[deleteHolidayIndex]?.name ?? "holiday"}”`}?`}
+        description="This removes the holiday from the current pricing calendar."
+        confirmLabel="Remove holiday"
+        busyLabel="Removing…"
+        onConfirm={removeHoliday}
+        onCancel={() => setDeleteHolidayIndex(null)}
+      />
+    </>
   );
 }

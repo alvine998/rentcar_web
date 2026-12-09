@@ -24,7 +24,7 @@ const WEEKDAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const SQUARE_STYLES: Record<BookingStatus, string> = {
   pending: "bg-amber-400",
   confirmed: "bg-emerald-500",
-  ongoing: "bg-sky-500",
+  ongoing: "bg-amber-500",
   completed: "bg-zinc-400",
   cancelled: "border border-red-300 bg-transparent",
 };

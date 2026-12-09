@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
@@ -49,8 +50,14 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       {/* Sidebar */}
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-line bg-paper text-ink lg:flex">
         <div className="flex items-center gap-2.5 border-b border-line px-6 py-5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-md bg-accent text-white">
-            <CarFront className="h-5 w-5" aria-hidden />
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-line bg-white">
+            <Image
+              src="/brand/anwa-ribbon-mark.png"
+              alt=""
+              width={1355}
+              height={1161}
+              className="h-10 w-10 object-contain"
+            />
           </span>
           <div className="leading-tight">
             <p className="text-sm font-semibold tracking-[0.14em]">

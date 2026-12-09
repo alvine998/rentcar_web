@@ -42,7 +42,7 @@ export function SiteHeader({ locale, nav }: { locale: Locale; nav: Dictionary["n
       </div>
       <div className="public-nav">
         <div className="container-site public-nav-inner">
-          <SiteBrand locale={locale} tagline={t.brandLine} />
+          <SiteBrand locale={locale} tagline={t.brandLine} eager />
           <nav id="public-navigation" aria-label={t.navigation} data-open={open} className="public-nav-links">
             {links.map(({ href, label }) => {
               const active = href === pathname || (href !== `/${locale}` && pathname.startsWith(`${href}/`));
