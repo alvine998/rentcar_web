@@ -5,6 +5,13 @@ export const zh: Dictionary = {
     title: "ANWA TRANS — 雅加达专属租车",
     description:
       "为商务出行、机场接送及重要场合提供大雅加达地区专属租车服务。欢迎向 ANWA TRANS 提交预订申请。",
+    keywords: [
+      "雅加达租车",
+      "雅加达包车",
+      "机场接送",
+      "专车租赁",
+      "ANWA TRANS",
+    ],
   },
   nav: {
     home: "首页",

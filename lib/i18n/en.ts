@@ -3,6 +3,14 @@ export const en = {
     title: "ANWA TRANS — Exclusive Car Rental in Jakarta",
     description:
       "Exclusive car hire in Greater Jakarta for business trips, airport transfers, and special occasions. Request a reservation with ANWA TRANS.",
+    keywords: [
+      "car rental Jakarta",
+      "rental mobil Jakarta",
+      "airport transfer Jakarta",
+      "exclusive car hire",
+      "chauffeur service Jakarta",
+      "ANWA TRANS",
+    ],
   },
   nav: {
     home: "Home",

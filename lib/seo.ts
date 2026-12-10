@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { Locale } from "@/lib/i18n/config";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://nusarentcar.id";
@@ -18,6 +18,7 @@ export function pageMetadata({
   description,
   image = "/cars/xpander.jpg",
   absoluteTitle = false,
+  keywords,
 }: {
   locale: Locale;
   path: string;
@@ -25,8 +26,23 @@ export function pageMetadata({
   description: string;
   image?: string;
   absoluteTitle?: boolean;
+  keywords?: string[];
 }): Metadata {
   return {
+    applicationName: SITE_NAME,
+    category: "Car Rental",
+    keywords: keywords ?? getDictionary(locale).meta.keywords,
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
     title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: {
@@ -51,7 +67,7 @@ export function pageMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [image],
+      images: [{ url: image, alt: title }],
     },
   };
 }

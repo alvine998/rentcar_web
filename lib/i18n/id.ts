@@ -5,6 +5,14 @@ export const id: Dictionary = {
     title: "ANWA TRANS — Rental Mobil Eksklusif Jakarta",
     description:
       "Sewa mobil eksklusif di Jakarta dan Jabodetabek untuk perjalanan bisnis, antar-jemput bandara, dan acara istimewa. Ajukan reservasi ke tim ANWA TRANS.",
+    keywords: [
+      "rental mobil Jakarta",
+      "sewa mobil Jakarta",
+      "sewa mobil bandara",
+      "antar jemput bandara",
+      "rental mobil eksklusif",
+      "ANWA TRANS",
+    ],
   },
   nav: {
     home: "Beranda",

@@ -1,7 +1,5 @@
 import Link from "next/link";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
-import { getSiteCopy } from "@/lib/site";
-import { SiteBrand } from "@/components/site-brand";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/en";
 
@@ -21,7 +19,7 @@ export function SiteFooter({
       <div className="container-site py-16">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <SiteBrand locale={locale} tagline={getSiteCopy(locale).brandLine} />
+            {/* <SiteBrand locale={locale} tagline={getSiteCopy(locale).brandLine} /> */}
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
               {footer.description}
             </p>

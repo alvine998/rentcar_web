@@ -43,7 +43,7 @@ export default async function HomePage(props: PageProps<"/[locale]">) {
       <section className="executive-hero" aria-labelledby="hero-title">
         <Image src={HERO_IMAGE} fill sizes="100vw" preload alt="" className="executive-hero-image" />
         <div className="container-site executive-hero-content">
-          <p className="site-kicker hero-kicker">{copy.brandLine}</p>
+          {/* <p className="site-kicker hero-kicker">{copy.brandLine}</p> */}
           <h1 id="hero-title">{copy.hero.title}<em>{copy.hero.accent}</em></h1>
           <p className="executive-hero-description">{copy.hero.description}</p>
           <div className="hero-actions">

@@ -4,7 +4,6 @@ import type { Locale } from "@/lib/i18n/config";
 
 export function SiteBrand({
   locale,
-  tagline,
   eager = false,
 }: {
   locale: Locale;
@@ -23,7 +22,7 @@ export function SiteBrand({
           loading={eager ? "eager" : "lazy"}
           className="site-brand-logo"
         />
-        <small>{tagline}</small>
+        {/* <small>{tagline}</small> */}
       </span>
     </Link>
   );
