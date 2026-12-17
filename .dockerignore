@@ -1,0 +1,30 @@
+# Dependencies & build output
+node_modules
+.next
+out
+build
+coverage
+
+# Git & editor files
+.git
+.gitignore
+.DS_Store
+
+# Environment files (pass at runtime via docker-compose / env_file)
+.env
+.env.*
+!.env.example
+
+# Debug logs & build info
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*.tsbuildinfo
+
+# Docs & Docker files
+README.md
+SKILL.md
+Dockerfile
+docker-compose.yml
+.dockerignore
