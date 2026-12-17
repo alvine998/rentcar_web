@@ -1,8 +1,8 @@
-import { mkdir, writeFile } from "node:fs/promises";
-import path from "node:path";
+import { put } from "@vercel/blob";
 import { NextResponse } from "next/server";
 
-const MAX_BYTES = 5 * 1024 * 1024;
+// Vercel serverless functions cap request payloads at 4.5 MB.
+const MAX_BYTES = 4 * 1024 * 1024;
 
 const EXT_BY_TYPE: Record<string, string> = {
   "image/jpeg": ".jpg",
@@ -30,15 +30,23 @@ export async function POST(request: Request) {
 
   if (file.size > MAX_BYTES) {
     return NextResponse.json(
-      { error: "Image must be 5 MB or smaller." },
+      { error: "Image must be 4 MB or smaller." },
       { status: 400 },
     );
   }
 
-  const name = `car-${Date.now()}-${Math.random().toString(36).slice(2, 8)}${ext}`;
-  const dir = path.join(process.cwd(), "public", "uploads");
-  await mkdir(dir, { recursive: true });
-  await writeFile(path.join(dir, name), Buffer.from(await file.arrayBuffer()));
+  if (!process.env.BLOB_READ_WRITE_TOKEN) {
+    return NextResponse.json(
+      { error: "BLOB_READ_WRITE_TOKEN is not configured." },
+      { status: 500 },
+    );
+  }
 
-  return NextResponse.json({ url: `/uploads/${name}` });
+  const name = `cars/car-${Date.now()}-${Math.random().toString(36).slice(2, 8)}${ext}`;
+  const blob = await put(name, file, {
+    access: "public",
+    contentType: file.type,
+  });
+
+  return NextResponse.json({ url: blob.url });
 }
