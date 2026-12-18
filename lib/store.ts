@@ -28,13 +28,15 @@ const seed: Store = {
 let pool: mysql.Pool | null = null;
 let databaseReady: Promise<void> | null = null;
 
+const host = process.env.MYSQL_HOST ?? "127.0.0.1";
 const database = process.env.MYSQL_DATABASE ?? "rentcar";
 const connectionDatabase = process.env.MYSQL_CONNECTION_DATABASE ?? database;
 const databaseIdentifier = `\`${database.replaceAll("`", "``")}\``;
-const useTls = process.env.MYSQL_SSL === "true";
+const useTls =
+  process.env.MYSQL_SSL === "true" || host.endsWith(".tidbcloud.com");
 const password = process.env.MYSQL_PASSWORD ?? "";
 const connectionOptions: mysql.ConnectionOptions = {
-  host: process.env.MYSQL_HOST ?? "127.0.0.1",
+  host,
   port: Number(process.env.MYSQL_PORT ?? 3306),
   user: process.env.MYSQL_USER ?? "root",
   password,
