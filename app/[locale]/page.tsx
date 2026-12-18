@@ -120,17 +120,10 @@ async function HomeCatalog({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const copy = getSiteCopy(locale);
   const { cars, packages } = await readStore();
-  const featured = [...new Set([
-    ...["Luxury", "SUV", "MPV"].map((category) => (
-      cars.find((car) => car.category === category && car.packages.includes("vip"))
-      ?? cars.find((car) => car.category === category)
-    )).filter((car) => car !== undefined),
-    ...cars,
-  ])].slice(0, 3);
 
   return (
     <>
-      {featured.length > 0 && (
+      {cars.length > 0 && (
         <section id="armada" className="home-section home-fleet">
           <div className="container-site">
             <div className="site-section-heading">
@@ -144,7 +137,7 @@ async function HomeCatalog({ locale }: { locale: Locale }) {
               </Link>
             </div>
             <div className="fleet-grid">
-              {featured.map((car) => <CarCard key={car.slug} car={toPublicCar(car)} locale={locale} common={dict.common} />)}
+              {cars.map((car) => <CarCard key={car.slug} car={toPublicCar(car)} locale={locale} common={dict.common} />)}
             </div>
           </div>
         </section>
