@@ -1,10 +1,9 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowUpRight, Cog, Fuel, Users } from "lucide-react";
 import type { PublicCar } from "@/lib/public-catalog";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/en";
-import { getSiteCopy, reservationHref } from "@/lib/site";
+import { getSiteCopy, WHATSAPP_URL } from "@/lib/site";
 
 export function CarCard({
   car, locale, common, packageSlug, eager = false,
@@ -18,6 +17,8 @@ export function CarCard({
   const name = `${car.brand} ${car.name}`;
   const transmission = car.transmission === "Manual" ? common.manual : common.automatic;
   const fuel = car.fuel === "Petrol" ? common.petrol : car.fuel === "Hybrid" ? common.hybrid : common.electric;
+  const label = getSiteCopy(locale).availability;
+  const whatsappHref = `${WHATSAPP_URL}?text=${encodeURIComponent(`Halo, saya ingin memesan ${name}${packageSlug ? ` (paket: ${packageSlug})` : ""}.`)}`;
 
   return (
     <article className="fleet-card">
@@ -39,13 +40,15 @@ export function CarCard({
           <li><Cog size={15} aria-hidden />{transmission}</li>
           <li><Fuel size={15} aria-hidden />{fuel}</li>
         </ul>
-        <Link
-          href={reservationHref(locale, { car: car.slug, package: packageSlug })}
-          aria-label={`${getSiteCopy(locale).availability} · ${name}`}
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`${label} · ${name}`}
           className="fleet-card-link"
         >
-          {getSiteCopy(locale).availability} <ArrowUpRight size={17} aria-hidden />
-        </Link>
+          {label} <ArrowUpRight size={17} aria-hidden />
+        </a>
       </div>
     </article>
   );

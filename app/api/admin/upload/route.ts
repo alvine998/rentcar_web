@@ -1,16 +1,9 @@
-import { put } from "@vercel/blob";
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
 import { NextResponse } from "next/server";
+import { EXT_BY_TYPE, uploadRootDir } from "@/lib/uploads";
 
-// Vercel serverless functions cap request payloads at 4.5 MB.
-const MAX_BYTES = 4 * 1024 * 1024;
-
-const EXT_BY_TYPE: Record<string, string> = {
-  "image/jpeg": ".jpg",
-  "image/png": ".png",
-  "image/webp": ".webp",
-  "image/avif": ".avif",
-  "image/gif": ".gif",
-};
+const MAX_BYTES = 5 * 1024 * 1024;
 
 export async function POST(request: Request) {
   const form = await request.formData();
@@ -30,23 +23,17 @@ export async function POST(request: Request) {
 
   if (file.size > MAX_BYTES) {
     return NextResponse.json(
-      { error: "Image must be 4 MB or smaller." },
+      { error: "Image must be 5 MB or smaller." },
       { status: 400 },
     );
   }
 
-  if (!process.env.BLOB_READ_WRITE_TOKEN) {
-    return NextResponse.json(
-      { error: "BLOB_READ_WRITE_TOKEN is not configured." },
-      { status: 500 },
-    );
-  }
+  const filename = `car-${Date.now()}-${Math.random().toString(36).slice(2, 8)}${ext}`;
+  const dir = path.join(uploadRootDir(), "cars");
+  await mkdir(dir, { recursive: true });
 
-  const name = `cars/car-${Date.now()}-${Math.random().toString(36).slice(2, 8)}${ext}`;
-  const blob = await put(name, file, {
-    access: "public",
-    contentType: file.type,
-  });
+  const buffer = Buffer.from(await file.arrayBuffer());
+  await writeFile(path.join(dir, filename), buffer);
 
-  return NextResponse.json({ url: blob.url });
+  return NextResponse.json({ url: `/api/uploads/cars/${filename}` });
 }

@@ -10,7 +10,7 @@ const siteCopy = {
     area: "Jakarta & Jabodetabek",
     brandLine: "Rental Mobil Eksklusif",
     reserve: "Ajukan Reservasi",
-    availability: "Cek Ketersediaan",
+    availability: "Pesan Sekarang",
     hero: {
       title: "Perjalanan berkelas,",
       accent: "di setiap tujuan.",
@@ -44,7 +44,7 @@ const siteCopy = {
     area: "Greater Jakarta",
     brandLine: "Exclusive Car Rental",
     reserve: "Request a Reservation",
-    availability: "Check Availability",
+    availability: "Book Now",
     hero: {
       title: "Travel in comfort,",
       accent: "wherever you’re headed.",
@@ -78,7 +78,7 @@ const siteCopy = {
     area: "雅加达及周边地区",
     brandLine: "专属租车服务",
     reserve: "提交预订申请",
-    availability: "查询可订车辆",
+    availability: "立即预订",
     hero: {
       title: "从容出行，",
       accent: "自在抵达。",
