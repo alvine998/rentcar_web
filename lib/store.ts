@@ -25,7 +25,6 @@ const seed: Store = {
   bookings: BOOKINGS,
 };
 
-let cache: Store | null = null;
 let pool: mysql.Pool | null = null;
 let databaseReady: Promise<void> | null = null;
 
@@ -157,24 +156,17 @@ async function initDatabase(connection: mysql.PoolConnection): Promise<void> {
 export async function readStore(options?: { requestTime?: boolean }): Promise<Store> {
   if (options?.requestTime === false) return seed;
   await connection();
-  if (useTls && !password) return seed;
-
-  try {
-    await ensureDatabase();
-    const [cars, packages, bookings] = await Promise.all([
-      getPool().query<mysql.RowDataPacket[]>(`SELECT data FROM ${tableName("cars")}`),
-      getPool().query<mysql.RowDataPacket[]>(`SELECT data FROM ${tableName("packages")}`),
-      getPool().query<mysql.RowDataPacket[]>(`SELECT data FROM ${tableName("bookings")}`),
-    ]);
-    return {
-      cars: cars[0].map((row) => parseJson<Car>(row.data)),
-      packages: packages[0].map((row) => parseJson<StoredPackage>(row.data)),
-      bookings: bookings[0].map((row) => parseJson<Booking>(row.data)),
-    };
-  } catch (error) {
-    if (useTls) throw error;
-    return cache ?? seed;
-  }
+  await ensureDatabase();
+  const [cars, packages, bookings] = await Promise.all([
+    getPool().query<mysql.RowDataPacket[]>(`SELECT data FROM ${tableName("cars")}`),
+    getPool().query<mysql.RowDataPacket[]>(`SELECT data FROM ${tableName("packages")}`),
+    getPool().query<mysql.RowDataPacket[]>(`SELECT data FROM ${tableName("bookings")}`),
+  ]);
+  return {
+    cars: cars[0].map((row) => parseJson<Car>(row.data)),
+    packages: packages[0].map((row) => parseJson<StoredPackage>(row.data)),
+    bookings: bookings[0].map((row) => parseJson<Booking>(row.data)),
+  };
 }
 
 export async function insertBooking(booking: Booking) {
@@ -195,29 +187,24 @@ export async function updateBooking(booking: Booking) {
 
 export async function writeStore(store: Store, collection: "cars" | "packages"): Promise<Store> {
   await connection();
+  await ensureDatabase();
+  const pooled = await getPool().getConnection();
+  const table = tableName(collection);
   try {
-    await ensureDatabase();
-    const pooled = await getPool().getConnection();
-    const table = tableName(collection);
-    try {
-      await pooled.beginTransaction();
-      await pooled.query(`DELETE FROM ${table}`);
-      for (const item of store[collection]) {
-        await pooled.execute(
-          `INSERT INTO ${table} (slug, data) VALUES (?, CAST(? AS JSON))`,
-          [item.slug, JSON.stringify(item)],
-        );
-      }
-      await pooled.commit();
-    } catch (error) {
-      await pooled.rollback();
-      throw error;
-    } finally {
-      pooled.release();
+    await pooled.beginTransaction();
+    await pooled.query(`DELETE FROM ${table}`);
+    for (const item of store[collection]) {
+      await pooled.execute(
+        `INSERT INTO ${table} (slug, data) VALUES (?, CAST(? AS JSON))`,
+        [item.slug, JSON.stringify(item)],
+      );
     }
+    await pooled.commit();
   } catch (error) {
-    if (useTls) throw error;
-    cache = store;
+    await pooled.rollback();
+    throw error;
+  } finally {
+    pooled.release();
   }
   return store;
 }
