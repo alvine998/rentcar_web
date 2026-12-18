@@ -80,7 +80,7 @@ export function businessJsonLd() {
     url: SITE_URL,
     image: `${SITE_URL}/cars/xpander.jpg`,
     telephone: "+62-21-7208-8456",
-    email: "halo@nusarentcar.id",
+    email: "halo@anwatrans.com",
       address: {
       "@type": "PostalAddress",
       streetAddress: "Jl. Papanggo 2D No. 12",

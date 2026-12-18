@@ -67,7 +67,7 @@ export default function AdminLoginPage() {
               name="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@nusarentcar.id"
+              placeholder="admin@anwatrans.com"
               className="input"
               autoComplete="username"
             />

@@ -37,7 +37,7 @@ export const zh: Dictionary = {
     addressLine1: "Jl. Papanggo 2D No. 12",
     addressLine2: "Tanjung Priok, 雅加达北部 — 印多玛瑞特对面",
     phone: "(021) 7208 8456",
-    email: "halo@nusarentcar.id",
+    email: "halo@anwatrans.com",
     hours: "营业时间 08.00 – 21.00 WIB · 道路救援 24/7",
     rights: "版权所有。",
     photoCredit:
@@ -326,7 +326,7 @@ export const zh: Dictionary = {
       },
       {
         label: "电子邮箱",
-        value: "halo@nusarentcar.id",
+        value: "halo@anwatrans.com",
         detail: "报价与企业账户",
       },
       {

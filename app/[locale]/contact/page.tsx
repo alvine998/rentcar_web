@@ -14,7 +14,7 @@ const CHANNEL_ICONS = [Phone, MessageCircle, Mail, Clock];
 const CHANNEL_HREFS = [
   "tel:+622172088456",
   "https://wa.me/6281288456620",
-  "mailto:halo@nusarentcar.id",
+  "mailto:halo@anwatrans.com",
   "tel:+6281288456621",
 ];
 

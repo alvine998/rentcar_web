@@ -82,7 +82,7 @@ export function SiteFooter({
               </li>
               <li className="flex gap-3">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
-                <a href="mailto:halo@nusarentcar.id" className="hover:text-accent-strong">
+                <a href="mailto:halo@anwatrans.com" className="hover:text-accent-strong">
                   {footer.email}
                 </a>
               </li>

@@ -38,7 +38,7 @@ export const id: Dictionary = {
     addressLine1: "Jl. Papanggo 2D No. 12",
     addressLine2: "Kec. Tanjung Priok, Jakarta Utara — depan Indomaret",
     phone: "(021) 7208 8456",
-    email: "halo@nusarentcar.id",
+    email: "halo@anwatrans.com",
     hours: "Kantor 08.00 – 21.00 WIB · Bantuan darurat 24/7",
     rights: "Hak cipta dilindungi.",
     photoCredit:
@@ -340,7 +340,7 @@ export const id: Dictionary = {
       },
       {
         label: "Email",
-        value: "halo@nusarentcar.id",
+        value: "halo@anwatrans.com",
         detail: "Penawaran dan akun korporat",
       },
       {

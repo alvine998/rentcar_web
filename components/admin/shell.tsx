@@ -103,7 +103,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             <div className="min-w-0 leading-tight">
               <p className="truncate text-sm font-medium">Admin</p>
               <p className="truncate text-xs text-muted">
-                admin@nusarentcar.id
+                admin@anwatrans.com
               </p>
             </div>
           </div>

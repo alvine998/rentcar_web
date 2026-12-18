@@ -3,7 +3,7 @@ import { ADMIN_SESSION_COOKIE, ADMIN_SESSION_SECONDS, adminPassword, createAdmin
 
 export async function POST(request: Request) {
   const body = (await request.json()) as { email?: string; password?: string };
-  const email = process.env.ADMIN_EMAIL ?? "admin@nusarentcar.id";
+  const email = process.env.ADMIN_EMAIL ?? "admin@anwatrans.com";
   const password = adminPassword();
 
   if (
