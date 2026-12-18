@@ -320,7 +320,7 @@ export const en = {
     channels: [
       {
         label: "Phone",
-        value: "(021) 7208 8456",
+        value: "+6285691924995",
         detail: "Office hours 08.00 – 21.00 WIB",
       },
       {

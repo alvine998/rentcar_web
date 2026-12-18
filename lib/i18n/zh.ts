@@ -316,7 +316,7 @@ export const zh: Dictionary = {
     channels: [
       {
         label: "电话",
-        value: "(021) 7208 8456",
+        value: "+6285691924995",
         detail: "营业时间 08.00 – 21.00 WIB",
       },
       {

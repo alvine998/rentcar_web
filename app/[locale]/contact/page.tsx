@@ -12,7 +12,7 @@ import { businessJsonLd, pageMetadata } from "@/lib/seo";
 
 const CHANNEL_ICONS = [Phone, MessageCircle, Mail, Clock];
 const CHANNEL_HREFS = [
-  "tel:+622172088456",
+  "tel:+6285691924995",
   "https://wa.me/6281288456620",
   "mailto:halo@anwatrans.com",
   "tel:+6281288456621",
