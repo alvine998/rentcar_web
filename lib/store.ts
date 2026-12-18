@@ -6,6 +6,7 @@ import { CARS, PACKAGES, type Car, type PackageTier, type RentalPackage } from "
 import { BOOKINGS, type Booking } from "./admin-data";
 import { en } from "./i18n/en";
 
+type StoredCar = Car & { sortOrder?: number };
 export type StoredPackage = Omit<RentalPackage, "slug"> & {
   slug: string;
   includes: string[];
@@ -135,10 +136,10 @@ async function initDatabase(connection: mysql.PoolConnection): Promise<void> {
     )
   `);
 
-  for (const car of CARS) {
+  for (const [index, car] of CARS.entries()) {
     await connection.execute(
       `INSERT IGNORE INTO ${tableName("cars")} (slug, data) VALUES (?, CAST(? AS JSON))`,
-      [car.slug, JSON.stringify(car)],
+      [car.slug, JSON.stringify({ ...car, sortOrder: index })],
     );
   }
   for (const pkg of seed.packages) {
@@ -164,8 +165,12 @@ export async function readStore(options?: { requestTime?: boolean }): Promise<St
     getPool().query<mysql.RowDataPacket[]>(`SELECT data FROM ${tableName("packages")}`),
     getPool().query<mysql.RowDataPacket[]>(`SELECT data FROM ${tableName("bookings")}`),
   ]);
+  const sortedCars = cars[0]
+    .map((row) => parseJson<StoredCar>(row.data))
+    .sort((a, b) => (a.sortOrder ?? Number.MAX_SAFE_INTEGER) - (b.sortOrder ?? Number.MAX_SAFE_INTEGER))
+    .map(({ sortOrder: _sortOrder, ...car }) => car);
   return {
-    cars: cars[0].map((row) => parseJson<Car>(row.data)),
+    cars: sortedCars,
     packages: packages[0].map((row) => parseJson<StoredPackage>(row.data)),
     bookings: bookings[0].map((row) => parseJson<Booking>(row.data)),
   };
@@ -195,10 +200,11 @@ export async function writeStore(store: Store, collection: "cars" | "packages"):
   try {
     await pooled.beginTransaction();
     await pooled.query(`DELETE FROM ${table}`);
-    for (const item of store[collection]) {
+    for (const [index, item] of store[collection].entries()) {
+      const payload = collection === "cars" ? { ...item, sortOrder: index } : item;
       await pooled.execute(
         `INSERT INTO ${table} (slug, data) VALUES (?, CAST(? AS JSON))`,
-        [item.slug, JSON.stringify(item)],
+        [item.slug, JSON.stringify(payload)],
       );
     }
     await pooled.commit();

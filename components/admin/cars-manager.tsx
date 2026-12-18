@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { Pencil, Plus, Trash2, Upload, X } from "lucide-react";
+import { GripVertical, Pencil, Plus, Trash2, Upload, X } from "lucide-react";
 import { ConfirmDialog } from "@/components/admin/confirm-dialog";
 import { formatRupiah, type Car, type PackageTier } from "@/lib/data";
 
@@ -35,6 +35,9 @@ export function CarsManager({ initialCars }: { initialCars: Car[] }) {
   const [deleteTarget, setDeleteTarget] = useState<Car | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [draggedSlug, setDraggedSlug] = useState<string | null>(null);
+  const [dragOverSlug, setDragOverSlug] = useState<string | null>(null);
+  const [savingOrder, setSavingOrder] = useState(false);
 
   function openModal(next: ModalState) {
     setModal(next);
@@ -72,6 +75,34 @@ export function CarsManager({ initialCars }: { initialCars: Car[] }) {
     if (deleting) return;
     setDeleteTarget(null);
     setDeleteError(null);
+  }
+
+  async function reorderCars(fromSlug: string, toSlug: string) {
+    if (fromSlug === toSlug || savingOrder) return;
+    const fromIndex = cars.findIndex((c) => c.slug === fromSlug);
+    const toIndex = cars.findIndex((c) => c.slug === toSlug);
+    if (fromIndex === -1 || toIndex === -1) return;
+
+    const previous = cars;
+    const next = [...cars];
+    const [moved] = next.splice(fromIndex, 1);
+    next.splice(toIndex, 0, moved);
+
+    setCars(next);
+    setSavingOrder(true);
+    try {
+      const res = await fetch("/api/cars", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slugs: next.map((c) => c.slug) }),
+      });
+      if (!res.ok) throw new Error("Failed to save car order.");
+    } catch (error) {
+      setCars(previous);
+      window.alert(error instanceof Error ? error.message : "Failed to save car order.");
+    } finally {
+      setSavingOrder(false);
+    }
   }
 
   function setPrice(slug: string, price: number) {
@@ -186,7 +217,7 @@ export function CarsManager({ initialCars }: { initialCars: Car[] }) {
     <div>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <p className="text-sm text-muted">
-          {cars.length} units in the fleet. Click a price to edit it inline.
+          {cars.length} units in the fleet. Drag rows to set the home page order, or click a price to edit it inline.
         </p>
         <button
           type="button"
@@ -202,6 +233,7 @@ export function CarsManager({ initialCars }: { initialCars: Car[] }) {
         <table className="w-full min-w-[52rem] border-collapse text-sm">
           <thead>
             <tr className="border-b border-line text-left">
+              <th className="label w-16 px-4 py-3 text-muted">Order</th>
               <th className="label px-4 py-3 text-muted">Car</th>
               <th className="label px-4 py-3 text-muted">Category</th>
               <th className="label px-4 py-3 text-muted">Specs</th>
@@ -211,14 +243,53 @@ export function CarsManager({ initialCars }: { initialCars: Car[] }) {
             </tr>
           </thead>
           <tbody>
-            {cars.map((car, i) => (
-              <motion.tr
+            {cars.map((car, i) => {
+              const isDragging = draggedSlug === car.slug;
+              const isDragOver = dragOverSlug === car.slug && draggedSlug !== car.slug;
+              return (
+              <tr
                 key={car.slug}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.25, delay: Math.min(i, 8) * 0.03 }}
-                className={i % 2 === 1 ? "bg-paper/50" : ""}
+                draggable={!savingOrder && editingPrice !== car.slug}
+                onDragStart={(e) => {
+                  setDraggedSlug(car.slug);
+                  e.dataTransfer.effectAllowed = "move";
+                  e.dataTransfer.setData("text/plain", car.slug);
+                }}
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  e.dataTransfer.dropEffect = "move";
+                  if (dragOverSlug !== car.slug) setDragOverSlug(car.slug);
+                }}
+                onDragLeave={() => {
+                  if (dragOverSlug === car.slug) setDragOverSlug(null);
+                }}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  const fromSlug = draggedSlug ?? e.dataTransfer.getData("text/plain");
+                  setDraggedSlug(null);
+                  setDragOverSlug(null);
+                  if (fromSlug) void reorderCars(fromSlug, car.slug);
+                }}
+                onDragEnd={() => {
+                  setDraggedSlug(null);
+                  setDragOverSlug(null);
+                }}
+                className={[
+                  i % 2 === 1 ? "bg-paper/50" : "",
+                  isDragging ? "opacity-50" : "",
+                  isDragOver ? "ring-2 ring-inset ring-accent" : "",
+                  "transition-colors",
+                ].filter(Boolean).join(" ")}
               >
+                <td className="px-4 py-3">
+                  <div
+                    className="flex cursor-grab items-center gap-1.5 text-muted active:cursor-grabbing"
+                    title="Drag to reorder"
+                  >
+                    <GripVertical className="h-4 w-4 shrink-0" aria-hidden />
+                    <span className="font-mono text-xs">{i + 1}</span>
+                  </div>
+                </td>
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-3">
                     <span className="relative h-11 w-16 shrink-0 overflow-hidden rounded-md border border-line">
@@ -316,8 +387,9 @@ export function CarsManager({ initialCars }: { initialCars: Car[] }) {
                     </button>
                   </div>
                 </td>
-              </motion.tr>
-            ))}
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
