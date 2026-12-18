@@ -1,6 +1,6 @@
 import type { Locale } from "@/lib/i18n/config";
 
-export const WHATSAPP_URL = "https://wa.me/6281288456620";
+export const WHATSAPP_URL = "https://wa.me/6285691924995";
 
 const siteCopy = {
   id: {
@@ -115,12 +115,19 @@ export function reservationHref(
   locale: Locale,
   selection: { car?: string; package?: string; service?: string } = {},
 ) {
-  const params = new URLSearchParams();
-  for (const [key, value] of Object.entries(selection)) {
-    if (value) params.set(key, value);
-  }
-  const query = params.toString();
-  return `/${locale}/contact${query ? `?${query}` : ""}#reservation`;
+  const baseMessage =
+    locale === "id"
+      ? "Halo, saya ingin mengajukan reservasi"
+      : locale === "zh"
+        ? "您好，我想申请预订"
+        : "Hello, I would like to request a reservation";
+  const details = [
+    selection.package ? `paket: ${selection.package}` : "",
+    selection.car ? `mobil: ${selection.car}` : "",
+    selection.service ? `layanan: ${selection.service}` : "",
+  ].filter(Boolean);
+  const text = details.length ? `${baseMessage} (${details.join(", ")}).` : `${baseMessage}.`;
+  return `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`;
 }
 
 export function jakartaDate() {

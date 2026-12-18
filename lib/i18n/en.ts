@@ -35,7 +35,7 @@ export const en = {
     contact: "Contact",
     addressLine1: "Jl. Papanggo 2D No. 12",
     addressLine2: "Tanjung Priok, North Jakarta — in front of Indomaret",
-    phone: "(021) 7208 8456",
+    phone: "(+62) 8569 1924 995",
     email: "halo@anwatrans.com",
     hours: "Office 08.00 – 21.00 WIB · Roadside 24/7",
     rights: "All rights reserved.",
@@ -325,7 +325,7 @@ export const en = {
       },
       {
         label: "WhatsApp",
-        value: "+62 812 8845 6620",
+        value: "+62 856 9192 4995",
         detail: "Fastest reply, usually under 10 minutes",
       },
       {

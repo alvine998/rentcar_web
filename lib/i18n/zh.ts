@@ -36,7 +36,7 @@ export const zh: Dictionary = {
     contact: "联系方式",
     addressLine1: "Jl. Papanggo 2D No. 12",
     addressLine2: "Tanjung Priok, 雅加达北部 — 印多玛瑞特对面",
-    phone: "(021) 7208 8456",
+    phone: "(+62) 8569 1924 995",
     email: "halo@anwatrans.com",
     hours: "营业时间 08.00 – 21.00 WIB · 道路救援 24/7",
     rights: "版权所有。",
@@ -321,7 +321,7 @@ export const zh: Dictionary = {
       },
       {
         label: "WhatsApp",
-        value: "+62 812 8845 6620",
+        value: "+62 856 9192 4995",
         detail: "回复最快，通常 10 分钟以内",
       },
       {

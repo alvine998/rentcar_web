@@ -36,7 +36,7 @@ export function SiteHeader({ locale, nav }: { locale: Locale; nav: Dictionary["n
         <div className="container-site public-utility-inner">
           <span><MapPin size={14} aria-hidden />{t.area}</span>
           <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-            <MessageCircle size={14} aria-hidden /> WhatsApp <span className="utility-phone">+62 812 8845 6620</span>
+            <MessageCircle size={14} aria-hidden /> WhatsApp <span className="utility-phone">+62 856 9192 4995</span>
           </a>
         </div>
       </div>
@@ -52,13 +52,13 @@ export function SiteHeader({ locale, nav }: { locale: Locale; nav: Dictionary["n
                 </Link>
               );
             })}
-            <Link href={reservationHref(locale)} className="site-button site-button-gold mobile-reserve" onClick={() => setMobileRoute(null)}>
+            <Link href={reservationHref(locale)} target="_blank" rel="noreferrer" className="site-button site-button-gold mobile-reserve" onClick={() => setMobileRoute(null)}>
               {t.reserve}<ArrowUpRight size={16} aria-hidden />
             </Link>
           </nav>
           <div className="public-nav-actions">
             <LanguageSwitcher locale={locale} />
-            <Link href={reservationHref(locale)} className="site-button site-button-dark desktop-reserve">
+            <Link href={reservationHref(locale)} target="_blank" rel="noreferrer" className="site-button site-button-dark desktop-reserve">
               {t.reserve}<ArrowUpRight size={16} aria-hidden />
             </Link>
             <button

@@ -197,6 +197,8 @@ async function PackageCatalog({ locale }: { locale: Locale }) {
             <div className="mt-10 flex flex-wrap items-center gap-3">
               <Link
                 href={reservationHref(locale)}
+                target="_blank"
+                rel="noreferrer"
                 className="inline-flex h-12 items-center gap-2 rounded-md bg-accent px-6 text-sm font-medium text-white transition-colors hover:bg-accent-strong"
               >
                 {t.bookPackage}

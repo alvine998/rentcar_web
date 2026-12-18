@@ -107,6 +107,8 @@ async function PackageDetails({ locale, slug }: { locale: Locale; slug: string }
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href={reservationHref(locale, { package: pkg.slug })}
+                  target="_blank"
+                  rel="noreferrer"
                   className="inline-flex h-12 items-center gap-2 rounded-md bg-accent px-6 text-sm font-medium text-white transition-colors hover:bg-accent-strong"
                 >
                   {interpolate(t.book, { name: pkg.name })}
@@ -266,6 +268,8 @@ async function PackageDetails({ locale, slug }: { locale: Locale; slug: string }
           </h2>
           <Link
             href={reservationHref(locale, { package: pkg.slug })}
+            target="_blank"
+            rel="noreferrer"
             className="inline-flex h-12 items-center gap-2 rounded-md bg-accent px-6 text-sm font-medium text-white transition-colors hover:bg-accent-strong"
           >
             {t.cta.button}

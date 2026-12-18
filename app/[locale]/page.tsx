@@ -47,7 +47,7 @@ export default async function HomePage(props: PageProps<"/[locale]">) {
           <h1 id="hero-title">{copy.hero.title}<em>{copy.hero.accent}</em></h1>
           <p className="executive-hero-description">{copy.hero.description}</p>
           <div className="hero-actions">
-            <Link href={reservationHref(locale)} className="site-button site-button-gold">
+            <Link href={reservationHref(locale)} target="_blank" rel="noreferrer" className="site-button site-button-gold">
               <CalendarCheck size={18} aria-hidden />{copy.reserve}<ArrowUpRight size={16} aria-hidden />
             </Link>
             <a href="#armada" className="site-button site-button-outline">
@@ -65,7 +65,7 @@ export default async function HomePage(props: PageProps<"/[locale]">) {
               const Icon = SERVICE_ICONS[index];
               return (
                 <li key={service.id}>
-                  <Link href={reservationHref(locale, { service: service.id })} className="service-link">
+                  <Link href={reservationHref(locale, { service: service.id })} target="_blank" rel="noreferrer" className="service-link">
                     <span className="service-icon"><Icon size={21} strokeWidth={1.65} aria-hidden /></span>
                     <span>
                       <strong>{service.title}</strong>
@@ -103,7 +103,7 @@ export default async function HomePage(props: PageProps<"/[locale]">) {
             <p>{copy.cta.description}</p>
           </div>
           <div className="hero-actions">
-            <Link href={reservationHref(locale)} className="site-button site-button-gold">
+            <Link href={reservationHref(locale)} target="_blank" rel="noreferrer" className="site-button site-button-gold">
               {copy.reserve}<ArrowUpRight size={17} aria-hidden />
             </Link>
             <a href={WHATSAPP_URL} className="site-button site-button-outline" target="_blank" rel="noreferrer">

@@ -13,9 +13,9 @@ import { businessJsonLd, pageMetadata } from "@/lib/seo";
 const CHANNEL_ICONS = [Phone, MessageCircle, Mail, Clock];
 const CHANNEL_HREFS = [
   "tel:+6285691924995",
-  "https://wa.me/6281288456620",
+  "https://wa.me/6285691924995",
   "mailto:halo@anwatrans.com",
-  "tel:+6281288456621",
+  "tel:+6285691924995",
 ];
 
 export async function generateMetadata(
